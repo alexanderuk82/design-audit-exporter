@@ -1,0 +1,44 @@
+{
+    "name": "002 Account Overview (no graph)",
+    "description": "",
+    "atomicLevel": "molecule",
+    "figmaUrl": "https://www.figma.com/file/undefined?node-id=40007332%3A10097",
+    "figmaNodeId": "40007332:10097",
+    "propertyDefinitions": [],
+    "variants": [
+        {
+            "name": "002 Account Overview (no graph)",
+            "properties": {},
+            "css": {
+                "spacing": {
+                    "paddingLeft": "0px",
+                    "paddingRight": "0px",
+                    "paddingTop": "0px",
+                    "paddingBottom": "0px",
+                    "gap": "0px"
+                },
+                "colors": {
+                    "background": "#FAFAFA",
+                    "backgroundOpacity": "100%",
+                    "backgroundToken": "",
+                    "color": "#1A1A1A",
+                    "colorToken": ""
+                },
+                "typography": {
+                    "fontSize": "20px",
+                    "fontFamily": "Open Sans",
+                    "fontStyle": "SemiBold",
+                    "fontWeight": "600",
+                    "lineHeight": "28px",
+                    "letterSpacing": "0%"
+                },
+                "layout": {
+                    "width": "393px",
+                    "height": "852px"
+                },
+                "effects": {}
+            }
+        }
+    ],
+    "exportedAt": "2025-12-14T13:34:02.493Z"
+}

@@ -1,0 +1,1837 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Overview (No Graph) — Design Audit & Handoff v2</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-bg: #FAFAFA;
+            --color-surface: #FFFFFF;
+            --color-border: #E5E5E5;
+            --color-border-subtle: #F0F0F0;
+            --color-text-primary: #1A1A1A;
+            --color-text-secondary: #525252;
+            --color-text-tertiary: #737373;
+            --color-accent: #0b2130;
+            --color-accent-light: #163144;
+            --color-accent-subtle: #e8eef2;
+            --color-success: #00875A;
+            --color-success-bg: #E3FCEF;
+            --color-warning: #FF8B00;
+            --color-warning-bg: #FFF4E5;
+            --color-error: #DE350B;
+            --color-error-bg: #FFEBE6;
+            --color-info: #0052CC;
+            --color-info-bg: #DEEBFF;
+            --radius-sm: 6px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+            --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+            --shadow-lg: 0 8px 32px rgba(0,0,0,0.12);
+            --font-sans: 'Inter', system-ui, sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: var(--font-sans);
+            background: var(--color-bg);
+            color: var(--color-text-primary);
+            line-height: 1.6;
+            font-size: 15px;
+        }
+
+        .header {
+            background: var(--color-surface);
+            border-bottom: 1px solid var(--color-border);
+            padding: 24px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--color-accent);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        .logo-text {
+            font-weight: 600;
+            font-size: 16px;
+            letter-spacing: -0.02em;
+        }
+
+        .header-meta {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            font-size: 15px;
+            color: var(--color-text-secondary);
+        }
+
+        .header-meta span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .hero {
+            background: var(--color-surface);
+            padding: 64px 0 80px;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .hero-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        .component-meta {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--color-accent-subtle);
+            color: var(--color-accent);
+            padding: 6px 12px;
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .badge.molecule { background: #EDE9FE; color: #7C3AED; }
+        .badge.v2 { background: #FEF3C7; color: #B45309; }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+            margin-bottom: 16px;
+        }
+
+        .hero-subtitle {
+            font-size: 18px;
+            color: var(--color-text-secondary);
+            max-width: 800px;
+            margin-bottom: 40px;
+        }
+
+        .score-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .score-card {
+            background: var(--color-bg);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .score-card.primary {
+            background: var(--color-accent);
+            color: white;
+        }
+
+        .score-card.primary .score-label { color: rgba(255,255,255,0.7); }
+
+        .score-label {
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--color-text-secondary);
+            margin-bottom: 8px;
+        }
+
+        .score-value {
+            font-size: 42px;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            line-height: 1;
+        }
+
+        .score-suffix {
+            font-size: 20px;
+            font-weight: 500;
+            opacity: 0.6;
+        }
+
+        .score-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            margin-top: 12px;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .score-status.success { color: var(--color-success); }
+        .score-status.warning { color: var(--color-warning); }
+        .score-status.error { color: var(--color-error); }
+
+        .score-card.primary .score-status { color: #FCA5A5; }
+        .score-card.primary .score-status.good { color: #4ADE80; }
+
+        .main {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 48px 32px 80px;
+        }
+
+        .section {
+            margin-bottom: 64px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .section-number {
+            width: 32px;
+            height: 32px;
+            background: var(--color-accent);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+
+        .screenshot-analysis {
+            display: grid;
+            grid-template-columns: 400px 1fr;
+            gap: 48px;
+            align-items: start;
+        }
+
+        .screenshot-container {
+            position: sticky;
+            top: 100px;
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+        }
+
+        .screenshot-wrapper {
+            position: relative;
+            background: #F5F5F5;
+            border-radius: var(--radius-md);
+            padding: 20px;
+        }
+
+        .screenshot-img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .annotation-marker {
+            position: absolute;
+            width: 28px;
+            height: 28px;
+            background: var(--color-error);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 700;
+            box-shadow: 0 2px 8px rgba(222, 53, 11, 0.4);
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            z-index: 10;
+        }
+
+        .annotation-marker:hover {
+            transform: scale(1.15);
+            box-shadow: 0 4px 12px rgba(222, 53, 11, 0.5);
+        }
+
+        .annotation-marker.warning {
+            background: var(--color-warning);
+            box-shadow: 0 2px 8px rgba(255, 139, 0, 0.4);
+        }
+
+        .annotation-marker.info {
+            background: var(--color-info);
+            box-shadow: 0 2px 8px rgba(0, 82, 204, 0.4);
+        }
+
+        .annotation-marker.success {
+            background: var(--color-success);
+            box-shadow: 0 2px 8px rgba(0, 135, 90, 0.4);
+        }
+
+        .issues-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .issue-card {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            border-left: 4px solid var(--color-error);
+        }
+
+        .issue-card.warning { border-left-color: var(--color-warning); }
+        .issue-card.info { border-left-color: var(--color-info); }
+        .issue-card.success { border-left-color: var(--color-success); }
+
+        .issue-card-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .issue-number {
+            width: 32px;
+            height: 32px;
+            background: var(--color-error);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .issue-card.warning .issue-number { background: var(--color-warning); }
+        .issue-card.info .issue-number { background: var(--color-info); }
+        .issue-card.success .issue-number { background: var(--color-success); }
+
+        .issue-card-title { flex: 1; }
+
+        .issue-card-title h4 {
+            font-size: 17px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .issue-card-title .issue-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .issue-tag {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 8px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        .issue-tag.wcag { background: #DBEAFE; color: #1D4ED8; }
+        .issue-tag.ux-law { background: #EDE9FE; color: #7C3AED; }
+        .issue-tag.heuristic { background: #D1FAE5; color: #065F46; }
+        .issue-tag.a11y { background: #FEE2E2; color: #991B1B; }
+        .issue-tag.visual { background: #FEF3C7; color: #92400E; }
+        .issue-tag.handoff { background: #E0E7FF; color: #3730A3; }
+
+        .issue-card-body { margin-left: 48px; }
+
+        .issue-card-body p {
+            font-size: 15px;
+            color: var(--color-text-secondary);
+            line-height: 1.7;
+            margin-bottom: 16px;
+        }
+
+        .issue-card-body p:last-child { margin-bottom: 0; }
+
+        .reference-box {
+            background: var(--color-bg);
+            border-radius: var(--radius-sm);
+            padding: 16px;
+            margin-top: 16px;
+        }
+
+        .reference-box h5 {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--color-text-tertiary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 8px;
+        }
+
+        .reference-box p {
+            font-size: 14px;
+            color: var(--color-text-secondary);
+            font-style: italic;
+            margin-bottom: 8px;
+        }
+
+        .reference-box .source {
+            font-size: 13px;
+            color: var(--color-info);
+            font-style: normal;
+        }
+
+        .reference-box a { color: var(--color-info); text-decoration: underline; }
+
+        .recommendation-box {
+            background: #ECFDF5;
+            border: 1px solid #A7F3D0;
+            border-radius: var(--radius-sm);
+            padding: 16px;
+            margin-top: 16px;
+        }
+
+        .recommendation-box h5 {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--color-success);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .recommendation-box p, .recommendation-box ul {
+            font-size: 14px;
+            color: #065F46;
+            line-height: 1.6;
+        }
+
+        .recommendation-box ul { margin-left: 20px; margin-top: 8px; }
+        .recommendation-box li { margin-bottom: 4px; }
+
+        .ux-law-card {
+            background: linear-gradient(135deg, #F8F5FF 0%, #EDE9FE 100%);
+            border: 1px solid #DDD6FE;
+            border-radius: var(--radius-md);
+            padding: 20px;
+            margin-top: 16px;
+        }
+
+        .ux-law-card h5 {
+            font-size: 14px;
+            font-weight: 700;
+            color: #5B21B6;
+            margin-bottom: 8px;
+        }
+
+        .ux-law-card p {
+            font-size: 14px;
+            color: #4C1D95;
+            line-height: 1.5;
+            font-style: italic;
+        }
+
+        .summary-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 15px;
+        }
+
+        .summary-table th {
+            text-align: left;
+            padding: 14px 20px;
+            background: var(--color-accent);
+            color: white;
+            font-weight: 600;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .summary-table td {
+            padding: 14px 20px;
+            border-bottom: 1px solid var(--color-border-subtle);
+            vertical-align: top;
+        }
+
+        .summary-table tr:hover td { background: var(--color-bg); }
+
+        .footer {
+            background: var(--color-surface);
+            border-top: 1px solid var(--color-border);
+            padding: 32px 0;
+            margin-top: 64px;
+        }
+
+        .footer-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-text {
+            font-size: 15px;
+            color: var(--color-text-secondary);
+        }
+
+        @media (max-width: 1024px) {
+            .screenshot-analysis { grid-template-columns: 1fr; }
+            .screenshot-container { position: relative; top: 0; }
+            .score-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 640px) {
+            .hero h1 { font-size: 32px; }
+            .score-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-inner">
+            <div class="logo">
+                <div class="logo-icon">AJ</div>
+                <span class="logo-text">Design System Audit</span>
+            </div>
+            <div class="header-meta">
+                <span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                    14 December 2024
+                </span>
+                <span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    Web + Mobile Native
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-inner">
+            <div class="component-meta">
+                <span class="badge">Design Audit</span>
+                <span class="badge molecule">Molecule</span>
+                <span class="badge v2">Version 2 — Annotated</span>
+            </div>
+            <h1>Account Overview (No Graph)</h1>
+            <p class="hero-subtitle">
+                Full-screen account overview displaying ISA portfolio value, performance badge, investment actions, tab navigation, and notification cards. This audit covers the complete screen composition including navigation header and content sections.
+            </p>
+
+            <!-- Score Cards -->
+            <div class="score-grid">
+                <div class="score-card primary">
+                    <div class="score-label">Design Readiness</div>
+                    <div class="score-value">42<span class="score-suffix">/100</span></div>
+                    <div class="score-status">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="8" x2="12" y2="12"></line>
+                            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                        </svg>
+                        Needs Significant Work
+                    </div>
+                </div>
+                <div class="score-card">
+                    <div class="score-label">UX Issues Found</div>
+                    <div class="score-value">14</div>
+                    <div class="score-status error">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                            <circle cx="12" cy="12" r="10"></circle>
+                        </svg>
+                        5 critical, 6 moderate
+                    </div>
+                </div>
+                <div class="score-card">
+                    <div class="score-label">Properties Defined</div>
+                    <div class="score-value">0</div>
+                    <div class="score-status error">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                            <circle cx="12" cy="12" r="10"></circle>
+                        </svg>
+                        No props for handoff
+                    </div>
+                </div>
+                <div class="score-card">
+                    <div class="score-label">Token Usage</div>
+                    <div class="score-value">0<span class="score-suffix">%</span></div>
+                    <div class="score-status error">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                            <circle cx="12" cy="12" r="10"></circle>
+                        </svg>
+                        Not tokenised
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main">
+
+        <!-- Section 1: Annotated Screenshot Analysis -->
+        <section class="section">
+            <div class="section-header">
+                <div class="section-number">1</div>
+                <h2 class="section-title">Annotated Screenshot Analysis</h2>
+            </div>
+
+            <div class="screenshot-analysis">
+                <!-- Screenshot with Markers -->
+                <div class="screenshot-container">
+                    <h4 style="font-size: 14px; color: var(--color-text-secondary); margin-bottom: 16px; text-transform: uppercase; letter-spacing: 0.05em;">Component Screenshot</h4>
+                    <div class="screenshot-wrapper" style="position: relative;">
+                        <img src="002-account-overview-(no-graph)-screenshot.png" alt="Account Overview screen showing ISA portfolio with value £1,304.10, performance badge, invest actions, tabs, and notification cards" class="screenshot-img">
+
+                        <!-- Annotation Markers -->
+                        <!-- Issue #1: Back button touch target -->
+                        <div class="annotation-marker" style="top: 5%; left: 8%;" title="Issue #1: Back button touch target too small">1</div>
+
+                        <!-- Issue #2: Overflow menu touch target -->
+                        <div class="annotation-marker" style="top: 5%; right: 8%;" title="Issue #2: Overflow menu touch target too small">2</div>
+
+                        <!-- Issue #3: Info icon touch target -->
+                        <div class="annotation-marker" style="top: 14%; right: 12%;" title="Issue #3: Info icon touch target ~20px">3</div>
+
+                        <!-- Issue #4: Currency value possibly split -->
+                        <div class="annotation-marker warning" style="top: 18%; left: 55%;" title="Issue #4: Currency value may be split elements">4</div>
+
+                        <!-- Issue #5: Performance badge contrast -->
+                        <div class="annotation-marker warning" style="top: 23%; left: 12%;" title="Issue #5: Green text contrast needs verification">5</div>
+
+                        <!-- Issue #6: Invest button touch target -->
+                        <div class="annotation-marker" style="top: 31%; right: 15%;" title="Issue #6: Invest button touch target">6</div>
+
+                        <!-- Issue #7: Top Up CTA - Good -->
+                        <div class="annotation-marker success" style="top: 38%; left: 50%; transform: translateX(-50%);" title="Issue #7: Good - Primary CTA well designed">7</div>
+
+                        <!-- Issue #8: Tab selection indicator -->
+                        <div class="annotation-marker warning" style="top: 46%; left: 18%;" title="Issue #8: Tab selection may rely on color only">8</div>
+
+                        <!-- Issue #9: Tab touch targets -->
+                        <div class="annotation-marker info" style="top: 46%; right: 25%;" title="Issue #9: Verify tab touch targets">9</div>
+
+                        <!-- Issue #10: Notification dismiss button -->
+                        <div class="annotation-marker" style="top: 60%; right: 10%;" title="Issue #10: Dismiss button touch target too small">10</div>
+
+                        <!-- Issue #11: Notification card accessibility -->
+                        <div class="annotation-marker warning" style="top: 56%; left: 10%;" title="Issue #11: Notification icon needs alt text">11</div>
+
+                        <!-- Issue #12: Second notification dismiss -->
+                        <div class="annotation-marker" style="top: 78%; right: 10%;" title="Issue #12: Second dismiss button touch target">12</div>
+
+                        <!-- Issue #13: No component properties -->
+                        <div class="annotation-marker" style="top: 92%; left: 50%; transform: translateX(-50%);" title="Issue #13: No component properties defined">13</div>
+
+                        <!-- Issue #14: No design tokens -->
+                        <div class="annotation-marker" style="top: 10%; left: 50%; transform: translateX(-50%);" title="Issue #14: No design tokens bound">14</div>
+                    </div>
+
+                    <div style="margin-top: 20px; padding: 16px; background: var(--color-bg); border-radius: var(--radius-sm);">
+                        <h5 style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--color-text-tertiary); margin-bottom: 12px;">Legend</h5>
+                        <div style="display: flex; flex-wrap: wrap; gap: 12px; font-size: 13px;">
+                            <div style="display: flex; align-items: center; gap: 6px;">
+                                <span style="width: 16px; height: 16px; background: var(--color-error); border-radius: 50%;"></span>
+                                Critical
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 6px;">
+                                <span style="width: 16px; height: 16px; background: var(--color-warning); border-radius: 50%;"></span>
+                                Moderate
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 6px;">
+                                <span style="width: 16px; height: 16px; background: var(--color-info); border-radius: 50%;"></span>
+                                Suggestion
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 6px;">
+                                <span style="width: 16px; height: 16px; background: var(--color-success); border-radius: 50%;"></span>
+                                Good
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Issues List -->
+                <div class="issues-list">
+
+                    <!-- Issue 1 -->
+                    <div class="issue-card" id="issue-1">
+                        <div class="issue-card-header">
+                            <div class="issue-number">1</div>
+                            <div class="issue-card-title">
+                                <h4>Back Button Touch Target Too Small</h4>
+                                <div class="issue-tags">
+                                    <span class="issue-tag wcag">WCAG 2.5.5</span>
+                                    <span class="issue-tag ux-law">Fitts's Law</span>
+                                    <span class="issue-tag a11y">Accessibility</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="issue-card-body">
+                            <p>The back arrow button appears to be approximately 24px in size. This is significantly below the minimum touch target requirements for accessible mobile interfaces.</p>
+
+                            <div class="reference-box">
+                                <h5>WCAG 2.5.5 Target Size (Enhanced) — Level AAA</h5>
+                                <p>"The size of the target for pointer inputs is at least 44 by 44 CSS pixels."</p>
+                                <span class="source"><a href="https://www.w3.org/WAI/WCAG21/Understanding/target-size.html" target="_blank">W3C Understanding WCAG 2.1</a></span>
+                            </div>
+
+                            <div class="ux-law-card">
+                                <h5>Fitts's Law</h5>
+                                <p>"The time to acquire a target is a function of the distance to and size of the target."</p>
+                            </div>
+
+                            <div class="recommendation-box">
+                                <h5>
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                                    Recommendation
+                                </h5>
+                                <ul>
+                                    <li>Keep visible icon at 24px but expand tappable area to 44x44px minimum</li>
+                                    <li>Use padding or hitSlop (React Native) to extend touch area</li>
+                                    <li>For iOS: minimum 44x44pt per Apple HIG</li>
+                                    <li>For Android: minimum 48x48dp per Material Design 3</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Issue 2 -->
+                    <div class="issue-card" id="issue-2">
+                        <div class="issue-card-header">
+                            <div class="issue-number">2</div>
+                            <div class="issue-card-title">
+                                <h4>Overflow Menu Button Touch Target Too Small</h4>
+                                <div class="issue-tags">
+                                    <span class="issue-tag wcag">WCAG 2.5.5</span>
+                                    <span class="issue-tag ux-law">Fitts's Law</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="issue-card-body">
+                            <p>The three-dot overflow menu button has the same touch target issue as the back button. Users with motor impairments will struggle to tap this accurately.</p>
+
+                            <div class="recommendation-box">
+                                <h5>
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                                    Recommendation
+                                </h5>
+                                <ul>
+                                    <li>Expand touch target to 44x44px minimum while keeping visual size</li>
+                                    <li>Ensure adequate spacing between back button and menu button</li>
+                                    <li>Consider using iOS UIBarButtonItem or Android Toolbar for native handling</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Issue 3 -->
+                    <div class="issue-card" id="issue-3">
+                        <div class="issue-card-header">
+                            <div class="issue-number">3</div>
+                            <div class="issue-card-title">
+                                <h4>Info Icon Touch Target Too Small</h4>
+                                <div class="issue-tags">
+                                    <span class="issue-tag wcag">WCAG 2.5.5</span>
+                                    <span class="issue-tag ux-law">Fitts's Law</span>
+                                    <span class="issue-tag a11y">Accessibility</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="issue-card-body">
+                            <p>The information icon (i) next to "Your AJ Bell Total" appears to be approximately 20-24px in diameter. This is significantly below the minimum touch target size requirements.</p>
+
+                            <div class="reference-box">
+                                <h5>Apple Human Interface Guidelines</h5>
+                                <p>"Provide ample touch targets for interactive elements. Try to maintain a minimum tappable area of 44x44 pt for all controls."</p>
+                            </div>
+
+                            <div class="recommendation-box">
+                                <h5>
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                                    Recommendation
+                                </h5>
+                                <ul>
+                                    <li>Keep visible icon at 20-24px but expand tappable area to 44x44px</li>
+                                    <li>Use contentInset (iOS) or touchDelegate (Android) to extend touch area</li>
+                                    <li>Ensure adequate spacing from the title text</li>
+                                    <li>Add aria-label: "More information about your total"</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Issue 4 -->
+                    <div class="issue-card warning" id="issue-4">
+                        <div class="issue-card-header">
+                            <div class="issue-number">4</div>
+                            <div class="issue-card-title">
+                                <h4>Currency Value May Be Split Into Elements</h4>
+                                <div class="issue-tags">
+                                    <span class="issue-tag wcag">WCAG 1.3.1</span>
+                                    <span class="issue-tag a11y">Screen Reader</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="issue-card-body">
+                            <p>The main value "£1,304.10" may be split into separate text elements (whole number and decimal). This creates problems for screen readers and programmatic access.</p>
+
+                            <p><strong>Screen reader impact:</strong> Users may hear "1304" pause ".10" as separate items, losing context. Currency should be announced naturally as "one thousand three hundred and four pounds and ten pence".</p>
+
+                            <div class="reference-box">
+                                <h5>WCAG 1.3.1 Info and Relationships — Level A</h5>
+                                <p>"Information, structure, and relationships conveyed through presentation can be programmatically determined."</p>
+                            </div>
+
+                            <div class="recommendation-box">
+                                <h5>
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                                    Recommendation
+                                </h5>
+                                <ul>
+                                    <li>Keep currency value as a single semantic element</li>
+                                    <li>Style decimal portion visually without breaking into separate layers</li>
+                                    <li>Use tabular numbers (font-variant-numeric: tabular-nums) for consistent width</li>
+                                    <li>Provide aria-label with full value for screen readers</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Issue 5 -->
+                    <div class="issue-card warning" id="issue-5">
+                        <div class="issue-card-header">
+                            <div class="issue-number">5</div>
+                            <div class="issue-card-title">
+                                <h4>Performance Badge Green Text Contrast</h4>
+                                <div class="issue-tags">
+                                    <span class="issue-tag wcag">WCAG 1.4.3</span>
+                                    <span class="issue-tag visual">Colour</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="issue-card-body">
+                            <p>The "Up by £93 (+7.45%)" badge uses green text on a light background. Green text on light backgrounds often fails WCAG contrast requirements and needs verification.</p>
+
+                            <div class="reference-box">
+                                <h5>WCAG 1.4.3 Contrast (Minimum) — Level AA</h5>
+                                <p>"The visual presentation of text has a contrast ratio of at least 4.5:1" (for normal text under 18pt/24px).</p>
+                            </div>
+
+                            <div class="recommendation-box">
+                                <h5>
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                                    Recommendation
+                                </h5>
+                                <ul>
+                                    <li>Export exact hex values and test with <a href="https://webaim.org/resources/contrastchecker/" target="_blank">WebAIM Contrast Checker</a></li>
+                                    <li>Use darker green (#047857 or #065F46) for better contrast</li>
+                                    <li>Also design negative state (red for losses) with verified contrast</li>
+                                    <li>Arrow icon provides secondary indication (good practice)</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Issue 6 -->
+                    <div class="issue-card" id="issue-6">
+                        <div class="issue-card-header">
+                            <div class="issue-number">6</div>
+                            <div class="issue-card-title">
+                                <h4>"Invest" Button Touch Target Needs Verification</h4>
+                                <div class="issue-tags">
+                                    <span class="issue-tag wcag">WCAG 2.5.5</span>
+                                    <span class="issue-tag ux-law">Von Restorff</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="issue-card-body">
+                            <p>The outlined "Invest" button appears smaller than the primary "Top Up" button. While visual hierarchy (secondary action) justifies this, the touch target must still meet minimum accessibility requirements.</p>
+
+                            <div class="ux-law-card">
+                                <h5>Von Restorff Effect (Isolation Effect)</h5>
+                                <p>"When multiple similar objects are present, the one that differs from the rest is most likely to be remembered."</p>
+                            </div>
+
+                            <div class="recommendation-box">
+                                <h5>
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                                    Recommendation
+                                </h5>
+                                <ul>
+                                    <li>Verify button height is at least 44px</li>
+                                    <li>The outlined style correctly communicates secondary action (good)</li>
+                                    <li>Add hover, focus, and pressed states for this button</li>
+                                    <li>Plus icon should have aria-hidden="true"</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Issue 7 -->
+                    <div class="issue-card success" id="issue-7">
+                        <div class="issue-card-header">
+                            <div class="issue-number">7</div>
+                            <div class="issue-card-title">
+                                <h4>Primary CTA "Top Up" Well Designed</h4>
+                                <div class="issue-tags">
+                                    <span class="issue-tag ux-law">Von Restorff</span>
+                                    <span class="issue-tag heuristic">Nielsen #6</span>
+                                    <span class="issue-tag visual">Visual Hierarchy</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="issue-card-body">
+                            <p><strong>This is done well.</strong> The "Top Up" button correctly implements visual hierarchy principles:</p>
+                            <ul style="margin-left: 20px; margin-top: 12px; color: var(--color-text-secondary);">
+                                <li>Full-width design maximizes touch target (Fitts's Law)</li>
+                                <li>Strong brand colour (#C41230) draws attention (Von Restorff Effect)</li>
+                                <li>Rounded corners follow modern UI patterns (Jakob's Law)</li>
+                                <li>Plus icon reinforces "add" action (Recognition over recall)</li>
+                            </ul>
+
+                            <div class="recommendation-box">
+                                <h5>
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                                    Minor Enhancements Needed
+                                </h5>
+                                <ul>
+                                    <li>Design hover, focus, and pressed states</li>
+                                    <li>Add disabled state for when action is unavailable</li>
+                                    <li>Plus icon should be aria-hidden="true"</li>
+                                    <li>Verify minimum height of 44px</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Issue 8 -->
+                    <div class="issue-card warning" id="issue-8">
+                        <div class="issue-card-header">
+                            <div class="issue-number">8</div>
+                            <div class="issue-card-title">
+                                <h4>Tab Selection May Rely on Colour Only</h4>
+                                <div class="issue-tags">
+                                    <span class="issue-tag wcag">WCAG 1.4.1</span>
+                                    <span class="issue-tag visual">Visual Design</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="issue-card-body">
+                            <p>The "Overview" tab appears selected with a white/light background. If the only difference between selected and unselected tabs is background colour, users with colour vision deficiency may have difficulty.</p>
+
+                            <div class="reference-box">
+                                <h5>WCAG 1.4.1 Use of Color — Level A</h5>
+                                <p>"Color is not used as the only visual means of conveying information, indicating an action, or distinguishing a visual element."</p>
+                            </div>
+
+                            <div class="recommendation-box">
+                                <h5>
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                                    Recommendation
+                                </h5>
+                                <ul>
+                                    <li>Add secondary visual indicator (underline, border, or bold text)</li>
+                                    <li>Consider pill/chip shape for selected state</li>
+                                    <li>Ensure 3:1 contrast between selected and unselected backgrounds</li>
+                                    <li>Use aria-selected="true/false" for screen readers</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Issue 9 -->
+                    <div class="issue-card info" id="issue-9">
+                        <div class="issue-card-header">
+                            <div class="issue-number">9</div>
+                            <div class="issue-card-title">
+                                <h4>Tab Touch Targets Need Verification</h4>
+                                <div class="issue-tags">
+                                    <span class="issue-tag wcag">WCAG 2.5.5</span>
+                                    <span class="issue-tag ux-law">Fitts's Law</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="issue-card-body">
+                            <p>The Overview and Activity tabs need verification that they meet the 44x44px minimum touch target. With only 2 tabs, there should be adequate space.</p>
+
+                            <div class="recommendation-box">
+                                <h5>
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                                    Recommendation
+                                </h5>
+                                <ul>
+                                    <li>Ensure each tab has at least 44px height</li>
+                                    <li>For iOS: Use UISegmentedControl for native behaviour</li>
+                                    <li>For Android: Use TabLayout with adequate sizing</li>
+                                    <li>Implement ARIA tabs pattern for web</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Issue 10 -->
+                    <div class="issue-card" id="issue-10">
+                        <div class="issue-card-header">
+                            <div class="issue-number">10</div>
+                            <div class="issue-card-title">
+                                <h4>Notification Dismiss Button Touch Target Too Small</h4>
+                                <div class="issue-tags">
+                                    <span class="issue-tag wcag">WCAG 2.5.5</span>
+                                    <span class="issue-tag a11y">Accessibility</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="issue-card-body">
+                            <p><strong>Critical accessibility issue.</strong> The X (dismiss) button on notification cards appears to be approximately 20-24px. This is too small for reliable touch interaction, especially for users with motor impairments.</p>
+
+                            <div class="reference-box">
+                                <h5>WCAG 2.5.5 Target Size (Enhanced) — Level AAA</h5>
+                                <p>"The size of the target for pointer inputs is at least 44 by 44 CSS pixels."</p>
+                            </div>
+
+                            <div class="recommendation-box">
+                                <h5>
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                                    Recommendation
+                                </h5>
+                                <ul>
+                                    <li>Expand touch target to 44x44px minimum</li>
+                                    <li>Keep visible X icon at current size</li>
+                                    <li>Add aria-label="Dismiss notification"</li>
+                                    <li>Consider swipe-to-dismiss as alternative interaction</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Issue 11 -->
+                    <div class="issue-card warning" id="issue-11">
+                        <div class="issue-card-header">
+                            <div class="issue-number">11</div>
+                            <div class="issue-card-title">
+                                <h4>Notification Icon Needs Accessible Alternative</h4>
+                                <div class="issue-tags">
+                                    <span class="issue-tag wcag">WCAG 1.1.1</span>
+                                    <span class="issue-tag a11y">Screen Reader</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="issue-card-body">
+                            <p>The chart/graph icons in notification cards convey meaning (performance trend). Screen reader users need this information conveyed through text alternatives.</p>
+
+                            <div class="reference-box">
+                                <h5>WCAG 1.1.1 Non-text Content — Level A</h5>
+                                <p>"All non-text content has a text alternative that serves the equivalent purpose."</p>
+                            </div>
+
+                            <div class="recommendation-box">
+                                <h5>
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                                    Recommendation
+                                </h5>
+                                <ul>
+                                    <li>If icon is decorative (title conveys meaning), use aria-hidden="true"</li>
+                                    <li>If icon adds meaning, add alt text: "Positive trend" / "Negative trend"</li>
+                                    <li>Ensure notification title is a heading for screen reader navigation</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Issue 12 -->
+                    <div class="issue-card" id="issue-12">
+                        <div class="issue-card-header">
+                            <div class="issue-number">12</div>
+                            <div class="issue-card-title">
+                                <h4>Second Notification Dismiss Also Too Small</h4>
+                                <div class="issue-tags">
+                                    <span class="issue-tag wcag">WCAG 2.5.5</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="issue-card-body">
+                            <p>Same issue as #10. All dismiss buttons across notification cards need consistent 44x44px touch targets.</p>
+
+                            <div class="recommendation-box">
+                                <h5>
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                                    Recommendation
+                                </h5>
+                                <ul>
+                                    <li>Apply same fix as Issue #10 consistently</li>
+                                    <li>Create a reusable notification card component with proper touch targets</li>
+                                    <li>Define this as a sub-component in the design system</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Issue 13 -->
+                    <div class="issue-card" id="issue-13">
+                        <div class="issue-card-header">
+                            <div class="issue-number">13</div>
+                            <div class="issue-card-title">
+                                <h4>No Component Properties Defined</h4>
+                                <div class="issue-tags">
+                                    <span class="issue-tag handoff">Handoff</span>
+                                    <span class="issue-tag heuristic">Dev Experience</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="issue-card-body">
+                            <p><strong>Critical handoff issue.</strong> The component JSON shows <code>propertyDefinitions: []</code> — no properties are defined. Developers have no documented interface for configuring this component.</p>
+
+                            <div class="reference-box">
+                                <h5>Why This Matters</h5>
+                                <p>Without defined properties, developers must guess which values are configurable, leading to inconsistent implementations and increased QA cycles.</p>
+                            </div>
+
+                            <div class="recommendation-box">
+                                <h5>
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                                    Required Properties to Define
+                                </h5>
+                                <ul>
+                                    <li><strong>accountType</strong> (TEXT): "ISA", "SIPP", "GIA", etc.</li>
+                                    <li><strong>accountHolder</strong> (TEXT): Owner name</li>
+                                    <li><strong>totalValue</strong> (TEXT): Portfolio value</li>
+                                    <li><strong>performanceAmount</strong> (TEXT): "+£93" or "-£50"</li>
+                                    <li><strong>performancePercent</strong> (TEXT): "+7.45%"</li>
+                                    <li><strong>isPositive</strong> (BOOLEAN): Controls badge colour</li>
+                                    <li><strong>availableToInvest</strong> (TEXT): "£150.00"</li>
+                                    <li><strong>showNotifications</strong> (BOOLEAN): Show/hide cards</li>
+                                    <li><strong>notifications</strong> (ARRAY): List of notification objects</li>
+                                    <li><strong>selectedTab</strong> (VARIANT): "Overview" | "Activity"</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Issue 14 -->
+                    <div class="issue-card" id="issue-14">
+                        <div class="issue-card-header">
+                            <div class="issue-number">14</div>
+                            <div class="issue-card-title">
+                                <h4>No Design Tokens Bound</h4>
+                                <div class="issue-tags">
+                                    <span class="issue-tag handoff">Handoff</span>
+                                    <span class="issue-tag visual">Theming</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="issue-card-body">
+                            <p><strong>Critical handoff issue.</strong> All colours, spacing, and typography values are hardcoded. The JSON shows <code>backgroundToken: ""</code> and <code>colorToken: ""</code> — no semantic tokens are bound.</p>
+
+                            <p><strong>Impact:</strong> Changes to the design system won't propagate to this component. Dark mode, theming, and brand updates will require manual updates.</p>
+
+                            <div class="recommendation-box">
+                                <h5>
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                                    Tokens to Bind
+                                </h5>
+                                <ul>
+                                    <li><strong>#FAFAFA</strong> → surface/background or bg/secondary</li>
+                                    <li><strong>#1A1A1A</strong> → text/primary</li>
+                                    <li><strong>#C41230</strong> → brand/primary or action/primary</li>
+                                    <li><strong>Open Sans 20px/600</strong> → typography/heading-lg</li>
+                                    <li><strong>16px spacing</strong> → spacing/md or spacing-4</li>
+                                    <li><strong>8px radius</strong> → radius/md</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Issues Summary -->
+        <section class="section">
+            <div class="section-header">
+                <div class="section-number">2</div>
+                <h2 class="section-title">Issues Summary</h2>
+            </div>
+
+            <div style="background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); overflow: hidden;">
+                <table class="summary-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 50px;">#</th>
+                            <th style="width: 280px;">Issue</th>
+                            <th style="width: 100px;">Severity</th>
+                            <th style="width: 120px;">WCAG</th>
+                            <th>Impact</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>1</strong></td>
+                            <td>Back button touch target</td>
+                            <td><span style="color: var(--color-error); font-weight: 600;">Critical</span></td>
+                            <td>2.5.5 (AAA)</td>
+                            <td>Motor impairment users cannot reliably tap</td>
+                        </tr>
+                        <tr>
+                            <td><strong>2</strong></td>
+                            <td>Overflow menu touch target</td>
+                            <td><span style="color: var(--color-error); font-weight: 600;">Critical</span></td>
+                            <td>2.5.5 (AAA)</td>
+                            <td>Motor impairment barrier</td>
+                        </tr>
+                        <tr>
+                            <td><strong>3</strong></td>
+                            <td>Info icon touch target</td>
+                            <td><span style="color: var(--color-error); font-weight: 600;">Critical</span></td>
+                            <td>2.5.5 (AAA)</td>
+                            <td>Users cannot access information</td>
+                        </tr>
+                        <tr>
+                            <td><strong>4</strong></td>
+                            <td>Currency value split elements</td>
+                            <td><span style="color: var(--color-warning); font-weight: 600;">Moderate</span></td>
+                            <td>1.3.1 (A)</td>
+                            <td>Screen readers announce incorrectly</td>
+                        </tr>
+                        <tr>
+                            <td><strong>5</strong></td>
+                            <td>Performance badge contrast</td>
+                            <td><span style="color: var(--color-warning); font-weight: 600;">Moderate</span></td>
+                            <td>1.4.3 (AA)</td>
+                            <td>Low vision users may not read</td>
+                        </tr>
+                        <tr>
+                            <td><strong>6</strong></td>
+                            <td>Invest button touch target</td>
+                            <td><span style="color: var(--color-error); font-weight: 600;">Critical</span></td>
+                            <td>2.5.5 (AAA)</td>
+                            <td>Secondary action hard to tap</td>
+                        </tr>
+                        <tr>
+                            <td><strong>7</strong></td>
+                            <td>Top Up CTA</td>
+                            <td><span style="color: var(--color-success); font-weight: 600;">Good</span></td>
+                            <td>—</td>
+                            <td>Well designed, add states</td>
+                        </tr>
+                        <tr>
+                            <td><strong>8</strong></td>
+                            <td>Tab selection colour-only</td>
+                            <td><span style="color: var(--color-warning); font-weight: 600;">Moderate</span></td>
+                            <td>1.4.1 (A)</td>
+                            <td>Colour blind users may miss selection</td>
+                        </tr>
+                        <tr>
+                            <td><strong>9</strong></td>
+                            <td>Tab touch targets</td>
+                            <td><span style="color: var(--color-info); font-weight: 600;">Low</span></td>
+                            <td>2.5.5 (AAA)</td>
+                            <td>Verify sizing meets minimum</td>
+                        </tr>
+                        <tr>
+                            <td><strong>10</strong></td>
+                            <td>Notification dismiss #1</td>
+                            <td><span style="color: var(--color-error); font-weight: 600;">Critical</span></td>
+                            <td>2.5.5 (AAA)</td>
+                            <td>Cannot dismiss notifications</td>
+                        </tr>
+                        <tr>
+                            <td><strong>11</strong></td>
+                            <td>Notification icon alt text</td>
+                            <td><span style="color: var(--color-warning); font-weight: 600;">Moderate</span></td>
+                            <td>1.1.1 (A)</td>
+                            <td>Screen readers miss context</td>
+                        </tr>
+                        <tr>
+                            <td><strong>12</strong></td>
+                            <td>Notification dismiss #2</td>
+                            <td><span style="color: var(--color-error); font-weight: 600;">Critical</span></td>
+                            <td>2.5.5 (AAA)</td>
+                            <td>Same as #10</td>
+                        </tr>
+                        <tr>
+                            <td><strong>13</strong></td>
+                            <td>No component properties</td>
+                            <td><span style="color: var(--color-error); font-weight: 600;">Critical</span></td>
+                            <td>—</td>
+                            <td>Developers cannot configure component</td>
+                        </tr>
+                        <tr>
+                            <td><strong>14</strong></td>
+                            <td>No design tokens bound</td>
+                            <td><span style="color: var(--color-error); font-weight: 600;">Critical</span></td>
+                            <td>—</td>
+                            <td>No theming, no dark mode support</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Section 3: Missing States & Variants -->
+        <section class="section">
+            <div class="section-header">
+                <div class="section-number">3</div>
+                <h2 class="section-title">Missing States & Variants</h2>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;">
+                <div style="background: var(--color-error-bg); border: 2px dashed var(--color-error); border-radius: var(--radius-md); padding: 24px; text-align: center;">
+                    <h4 style="color: var(--color-error); margin-bottom: 8px;">Focus States</h4>
+                    <p style="font-size: 14px; color: #B71C1C;">Required for WCAG 2.4.7. All interactive elements need visible focus indicators.</p>
+                </div>
+                <div style="background: var(--color-error-bg); border: 2px dashed var(--color-error); border-radius: var(--radius-md); padding: 24px; text-align: center;">
+                    <h4 style="color: var(--color-error); margin-bottom: 8px;">Loading State</h4>
+                    <p style="font-size: 14px; color: #B71C1C;">What shows while account data loads? Skeleton placeholders needed.</p>
+                </div>
+                <div style="background: var(--color-error-bg); border: 2px dashed var(--color-error); border-radius: var(--radius-md); padding: 24px; text-align: center;">
+                    <h4 style="color: var(--color-error); margin-bottom: 8px;">Error State</h4>
+                    <p style="font-size: 14px; color: #B71C1C;">What happens when data fails to load? Error message + retry action needed.</p>
+                </div>
+                <div style="background: var(--color-warning-bg); border: 2px dashed var(--color-warning); border-radius: var(--radius-md); padding: 24px; text-align: center;">
+                    <h4 style="color: var(--color-warning); margin-bottom: 8px;">Hover States</h4>
+                    <p style="font-size: 14px; color: #92400E;">Buttons need hover feedback for mouse users on desktop web.</p>
+                </div>
+                <div style="background: var(--color-warning-bg); border: 2px dashed var(--color-warning); border-radius: var(--radius-md); padding: 24px; text-align: center;">
+                    <h4 style="color: var(--color-warning); margin-bottom: 8px;">Pressed States</h4>
+                    <p style="font-size: 14px; color: #92400E;">Touch feedback for mobile. Confirms action was triggered.</p>
+                </div>
+                <div style="background: var(--color-warning-bg); border: 2px dashed var(--color-warning); border-radius: var(--radius-md); padding: 24px; text-align: center;">
+                    <h4 style="color: var(--color-warning); margin-bottom: 8px;">Disabled States</h4>
+                    <p style="font-size: 14px; color: #92400E;">When can't invest/top-up? Visual + ARIA indication needed.</p>
+                </div>
+                <div style="background: var(--color-info-bg); border: 2px dashed var(--color-info); border-radius: var(--radius-md); padding: 24px; text-align: center;">
+                    <h4 style="color: var(--color-info); margin-bottom: 8px;">Empty State</h4>
+                    <p style="font-size: 14px; color: #0747A6;">New account with no investments? Guide user to first action.</p>
+                </div>
+                <div style="background: var(--color-info-bg); border: 2px dashed var(--color-info); border-radius: var(--radius-md); padding: 24px; text-align: center;">
+                    <h4 style="color: var(--color-info); margin-bottom: 8px;">Negative Performance</h4>
+                    <p style="font-size: 14px; color: #0747A6;">Design for losses: red badge, downward arrow, contrast check.</p>
+                </div>
+                <div style="background: var(--color-info-bg); border: 2px dashed var(--color-info); border-radius: var(--radius-md); padding: 24px; text-align: center;">
+                    <h4 style="color: var(--color-info); margin-bottom: 8px;">No Notifications</h4>
+                    <p style="font-size: 14px; color: #0747A6;">What shows when there are no notification cards?</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Platform Requirements -->
+        <section class="section">
+            <div class="section-header">
+                <div class="section-number">4</div>
+                <h2 class="section-title">Platform Requirements — Web vs Mobile Native</h2>
+            </div>
+
+            <div style="background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); overflow: hidden;">
+                <table class="summary-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 180px;">Requirement</th>
+                            <th>Web</th>
+                            <th>iOS Native</th>
+                            <th>Android Native</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Navigation Header</strong></td>
+                            <td>Custom header with back button<br><span style="color: var(--color-text-tertiary); font-size: 13px;">Use router navigation</span></td>
+                            <td>UINavigationBar<br><span style="color: var(--color-text-tertiary); font-size: 13px;">Native back gesture support</span></td>
+                            <td>Toolbar with Up navigation<br><span style="color: var(--color-text-tertiary); font-size: 13px;">MaterialToolbar</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Touch Targets</strong></td>
+                            <td>44 x 44px minimum<br><span style="color: var(--color-text-tertiary); font-size: 13px;">WCAG 2.5.5 Level AAA</span></td>
+                            <td>44 x 44pt minimum<br><span style="color: var(--color-text-tertiary); font-size: 13px;">Apple HIG requirement</span></td>
+                            <td>48 x 48dp minimum<br><span style="color: var(--color-text-tertiary); font-size: 13px;">Material Design 3</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Tab Navigation</strong></td>
+                            <td>role="tablist" + role="tab"<br><span style="color: var(--color-text-tertiary); font-size: 13px;">ARIA Tabs pattern</span></td>
+                            <td>UISegmentedControl<br><span style="color: var(--color-text-tertiary); font-size: 13px;">Native component</span></td>
+                            <td>TabLayout<br><span style="color: var(--color-text-tertiary); font-size: 13px;">Material Tabs</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Notification Cards</strong></td>
+                            <td>role="alert" or role="status"<br><span style="color: var(--color-text-tertiary); font-size: 13px;">Live region for updates</span></td>
+                            <td>Custom UIView<br><span style="color: var(--color-text-tertiary); font-size: 13px;">accessibilityTraits</span></td>
+                            <td>MaterialCardView<br><span style="color: var(--color-text-tertiary); font-size: 13px;">With close action</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Currency Format</strong></td>
+                            <td>Intl.NumberFormat('en-GB')<br><span style="color: var(--color-text-tertiary); font-size: 13px;">Locale-aware</span></td>
+                            <td>NumberFormatter .currencyStyle<br><span style="color: var(--color-text-tertiary); font-size: 13px;">locale: en_GB</span></td>
+                            <td>NumberFormat.getCurrencyInstance()<br><span style="color: var(--color-text-tertiary); font-size: 13px;">Locale.UK</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Dismiss Gesture</strong></td>
+                            <td>Click X button only<br><span style="color: var(--color-text-tertiary); font-size: 13px;">Consider swipe with JS</span></td>
+                            <td>Swipe-to-dismiss native<br><span style="color: var(--color-text-tertiary); font-size: 13px;">UISwipeGestureRecognizer</span></td>
+                            <td>SwipeDismissBehavior<br><span style="color: var(--color-text-tertiary); font-size: 13px;">Material swipe</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Screen Dimensions</strong></td>
+                            <td>Responsive max-width<br><span style="color: var(--color-text-tertiary); font-size: 13px;">393px matches mobile</span></td>
+                            <td>Safe area insets<br><span style="color: var(--color-text-tertiary); font-size: 13px;">safeAreaLayoutGuide</span></td>
+                            <td>Window insets<br><span style="color: var(--color-text-tertiary); font-size: 13px;">WindowInsetsCompat</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Section 5: Screen Reader Announcements -->
+        <section class="section">
+            <div class="section-header">
+                <div class="section-number">5</div>
+                <h2 class="section-title">Screen Reader Announcements</h2>
+            </div>
+
+            <div style="background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); overflow: hidden;">
+                <table class="summary-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 200px;">Element</th>
+                            <th>What Screen Reader Should Announce</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Back Button</strong></td>
+                            <td>
+                                <div style="background: #1E1E1E; color: #4ADE80; padding: 10px 14px; border-radius: 6px; font-family: var(--font-mono); font-size: 13px; margin-bottom: 8px;">"Back, button"</div>
+                                <span style="color: var(--color-text-tertiary); font-size: 13px;">Or "Navigate back" for clearer context.</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Page Title</strong></td>
+                            <td>
+                                <div style="background: #1E1E1E; color: #4ADE80; padding: 10px 14px; border-radius: 6px; font-family: var(--font-mono); font-size: 13px; margin-bottom: 8px;">"ISA, Miss Jennifer Williams, heading level 1"</div>
+                                <span style="color: var(--color-text-tertiary); font-size: 13px;">Account type and holder as page title.</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Overflow Menu</strong></td>
+                            <td>
+                                <div style="background: #1E1E1E; color: #4ADE80; padding: 10px 14px; border-radius: 6px; font-family: var(--font-mono); font-size: 13px; margin-bottom: 8px;">"More options, button, menu"</div>
+                                <span style="color: var(--color-text-tertiary); font-size: 13px;">Add aria-haspopup="menu" and aria-expanded.</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Card Title</strong></td>
+                            <td>
+                                <div style="background: #1E1E1E; color: #4ADE80; padding: 10px 14px; border-radius: 6px; font-family: var(--font-mono); font-size: 13px; margin-bottom: 8px;">"Your AJ Bell Total, heading level 2"</div>
+                                <span style="color: var(--color-text-tertiary); font-size: 13px;">Semantic heading for navigation.</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Info Button</strong></td>
+                            <td>
+                                <div style="background: #1E1E1E; color: #4ADE80; padding: 10px 14px; border-radius: 6px; font-family: var(--font-mono); font-size: 13px; margin-bottom: 8px;">"More information about your total, button"</div>
+                                <span style="color: var(--color-text-tertiary); font-size: 13px;">Add aria-expanded if opens popover.</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Portfolio Value</strong></td>
+                            <td>
+                                <div style="background: #1E1E1E; color: #4ADE80; padding: 10px 14px; border-radius: 6px; font-family: var(--font-mono); font-size: 13px; margin-bottom: 8px;">"One thousand three hundred and four pounds and ten pence"</div>
+                                <span style="color: var(--color-text-tertiary); font-size: 13px;">Single element, natural currency announcement.</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Performance Badge</strong></td>
+                            <td>
+                                <div style="background: #1E1E1E; color: #4ADE80; padding: 10px 14px; border-radius: 6px; font-family: var(--font-mono); font-size: 13px; margin-bottom: 8px;">"Up by 93 pounds, 7.45 percent increase"</div>
+                                <span style="color: var(--color-text-tertiary); font-size: 13px;">Arrow icon should be aria-hidden="true".</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Available to Invest</strong></td>
+                            <td>
+                                <div style="background: #1E1E1E; color: #4ADE80; padding: 10px 14px; border-radius: 6px; font-family: var(--font-mono); font-size: 13px; margin-bottom: 8px;">"Available to invest: 150 pounds"</div>
+                                <span style="color: var(--color-text-tertiary); font-size: 13px;">Label and value associated.</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Tab Navigation</strong></td>
+                            <td>
+                                <div style="background: #1E1E1E; color: #4ADE80; padding: 10px 14px; border-radius: 6px; font-family: var(--font-mono); font-size: 13px; margin-bottom: 8px;">"Overview, selected, tab, 1 of 2"</div>
+                                <span style="color: var(--color-text-tertiary); font-size: 13px;">ARIA tabs pattern with aria-selected.</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Notification Card</strong></td>
+                            <td>
+                                <div style="background: #1E1E1E; color: #4ADE80; padding: 10px 14px; border-radius: 6px; font-family: var(--font-mono); font-size: 13px; margin-bottom: 8px;">"Strong month for your portfolio. Your investments gained £1,340 this month, outperforming the market average by 2.3%"</div>
+                                <span style="color: var(--color-text-tertiary); font-size: 13px;">Full content in reading order.</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Dismiss Button</strong></td>
+                            <td>
+                                <div style="background: #1E1E1E; color: #4ADE80; padding: 10px 14px; border-radius: 6px; font-family: var(--font-mono); font-size: 13px; margin-bottom: 8px;">"Dismiss notification, button"</div>
+                                <span style="color: var(--color-text-tertiary); font-size: 13px;">Clear action label, not just "X".</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Section 6: ARIA Attributes for Web -->
+        <section class="section">
+            <div class="section-header">
+                <div class="section-number">6</div>
+                <h2 class="section-title">ARIA Attributes for Web</h2>
+            </div>
+
+            <div style="background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); overflow: hidden;">
+                <table class="summary-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 150px;">Element</th>
+                            <th style="width: 100px;">Tag</th>
+                            <th style="width: 80px;">Role</th>
+                            <th>Required Attributes</th>
+                            <th style="width: 80px;">Priority</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Page Container</strong></td>
+                            <td><code style="background: var(--color-bg); padding: 2px 6px; border-radius: 4px;">&lt;main&gt;</code></td>
+                            <td>—</td>
+                            <td><code style="background: #FEF3C7; color: #92400E; padding: 2px 6px; border-radius: 4px; font-size: 12px;">aria-labelledby="page-title"</code></td>
+                            <td><span style="background: var(--color-warning-bg); color: var(--color-warning); padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: 600;">HIGH</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Back Button</strong></td>
+                            <td><code style="background: var(--color-bg); padding: 2px 6px; border-radius: 4px;">&lt;button&gt;</code></td>
+                            <td>—</td>
+                            <td><code style="background: #FEF3C7; color: #92400E; padding: 2px 6px; border-radius: 4px; font-size: 12px;">aria-label="Go back"</code></td>
+                            <td><span style="background: var(--color-error-bg); color: var(--color-error); padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: 600;">CRITICAL</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Overflow Menu</strong></td>
+                            <td><code style="background: var(--color-bg); padding: 2px 6px; border-radius: 4px;">&lt;button&gt;</code></td>
+                            <td>—</td>
+                            <td>
+                                <code style="background: #FEF3C7; color: #92400E; padding: 2px 6px; border-radius: 4px; font-size: 12px; margin-right: 4px;">aria-label="More options"</code>
+                                <code style="background: #FEF3C7; color: #92400E; padding: 2px 6px; border-radius: 4px; font-size: 12px; margin-right: 4px;">aria-haspopup="menu"</code>
+                                <code style="background: #FEF3C7; color: #92400E; padding: 2px 6px; border-radius: 4px; font-size: 12px;">aria-expanded="false"</code>
+                            </td>
+                            <td><span style="background: var(--color-error-bg); color: var(--color-error); padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: 600;">CRITICAL</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Portfolio Card</strong></td>
+                            <td><code style="background: var(--color-bg); padding: 2px 6px; border-radius: 4px;">&lt;article&gt;</code></td>
+                            <td>—</td>
+                            <td><code style="background: #FEF3C7; color: #92400E; padding: 2px 6px; border-radius: 4px; font-size: 12px;">aria-labelledby="card-title"</code></td>
+                            <td><span style="background: var(--color-warning-bg); color: var(--color-warning); padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: 600;">HIGH</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Info Button</strong></td>
+                            <td><code style="background: var(--color-bg); padding: 2px 6px; border-radius: 4px;">&lt;button&gt;</code></td>
+                            <td>—</td>
+                            <td>
+                                <code style="background: #FEF3C7; color: #92400E; padding: 2px 6px; border-radius: 4px; font-size: 12px; margin-right: 4px;">aria-label="More information about your total"</code>
+                                <code style="background: #FEF3C7; color: #92400E; padding: 2px 6px; border-radius: 4px; font-size: 12px;">aria-expanded="false"</code>
+                            </td>
+                            <td><span style="background: var(--color-error-bg); color: var(--color-error); padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: 600;">CRITICAL</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Tab Container</strong></td>
+                            <td><code style="background: var(--color-bg); padding: 2px 6px; border-radius: 4px;">&lt;div&gt;</code></td>
+                            <td><code style="background: var(--color-accent-subtle); color: var(--color-accent); padding: 2px 6px; border-radius: 4px; font-size: 12px;">tablist</code></td>
+                            <td>
+                                <code style="background: #FEF3C7; color: #92400E; padding: 2px 6px; border-radius: 4px; font-size: 12px; margin-right: 4px;">role="tablist"</code>
+                                <code style="background: #FEF3C7; color: #92400E; padding: 2px 6px; border-radius: 4px; font-size: 12px;">aria-label="Account sections"</code>
+                            </td>
+                            <td><span style="background: var(--color-error-bg); color: var(--color-error); padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: 600;">CRITICAL</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Each Tab</strong></td>
+                            <td><code style="background: var(--color-bg); padding: 2px 6px; border-radius: 4px;">&lt;button&gt;</code></td>
+                            <td><code style="background: var(--color-accent-subtle); color: var(--color-accent); padding: 2px 6px; border-radius: 4px; font-size: 12px;">tab</code></td>
+                            <td>
+                                <code style="background: #FEF3C7; color: #92400E; padding: 2px 6px; border-radius: 4px; font-size: 12px; margin-right: 4px;">role="tab"</code>
+                                <code style="background: #FEF3C7; color: #92400E; padding: 2px 6px; border-radius: 4px; font-size: 12px; margin-right: 4px;">aria-selected</code>
+                                <code style="background: #FEF3C7; color: #92400E; padding: 2px 6px; border-radius: 4px; font-size: 12px;">aria-controls="tabpanel-id"</code>
+                            </td>
+                            <td><span style="background: var(--color-error-bg); color: var(--color-error); padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: 600;">CRITICAL</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Notification Card</strong></td>
+                            <td><code style="background: var(--color-bg); padding: 2px 6px; border-radius: 4px;">&lt;article&gt;</code></td>
+                            <td>—</td>
+                            <td>
+                                <code style="background: #FEF3C7; color: #92400E; padding: 2px 6px; border-radius: 4px; font-size: 12px;">aria-labelledby="notification-title"</code>
+                            </td>
+                            <td><span style="background: var(--color-warning-bg); color: var(--color-warning); padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: 600;">HIGH</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Dismiss Button</strong></td>
+                            <td><code style="background: var(--color-bg); padding: 2px 6px; border-radius: 4px;">&lt;button&gt;</code></td>
+                            <td>—</td>
+                            <td><code style="background: #FEF3C7; color: #92400E; padding: 2px 6px; border-radius: 4px; font-size: 12px;">aria-label="Dismiss notification"</code></td>
+                            <td><span style="background: var(--color-error-bg); color: var(--color-error); padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: 600;">CRITICAL</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Section 7: Keyboard Interaction -->
+        <section class="section">
+            <div class="section-header">
+                <div class="section-number">7</div>
+                <h2 class="section-title">Keyboard Interaction (Web)</h2>
+            </div>
+
+            <div style="background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); overflow: hidden;">
+                <table class="summary-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 150px;">Key</th>
+                            <th>Expected Behaviour</th>
+                            <th style="width: 100px;">WCAG</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span style="display: inline-block; padding: 4px 12px; background: var(--color-bg); border: 1px solid var(--color-border); border-radius: 6px; font-family: var(--font-mono); font-size: 13px; box-shadow: 0 2px 0 var(--color-border);">Tab</span></td>
+                            <td>Move focus: Back → Menu → Info → Invest → Top Up → Overview tab → Activity tab → Notifications</td>
+                            <td><span style="background: var(--color-error-bg); color: var(--color-error); padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: 600;">2.1.1</span></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <span style="display: inline-block; padding: 4px 12px; background: var(--color-bg); border: 1px solid var(--color-border); border-radius: 6px; font-family: var(--font-mono); font-size: 13px; box-shadow: 0 2px 0 var(--color-border); margin-right: 4px;">←</span>
+                                <span style="display: inline-block; padding: 4px 12px; background: var(--color-bg); border: 1px solid var(--color-border); border-radius: 6px; font-family: var(--font-mono); font-size: 13px; box-shadow: 0 2px 0 var(--color-border);">→</span>
+                            </td>
+                            <td>Navigate between tabs (Overview ↔ Activity) when focus is in tablist</td>
+                            <td><span style="background: var(--color-error-bg); color: var(--color-error); padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: 600;">2.1.1</span></td>
+                        </tr>
+                        <tr>
+                            <td><span style="display: inline-block; padding: 4px 12px; background: var(--color-bg); border: 1px solid var(--color-border); border-radius: 6px; font-family: var(--font-mono); font-size: 13px; box-shadow: 0 2px 0 var(--color-border);">Enter</span></td>
+                            <td>Activate focused button or select focused tab</td>
+                            <td><span style="background: var(--color-error-bg); color: var(--color-error); padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: 600;">2.1.1</span></td>
+                        </tr>
+                        <tr>
+                            <td><span style="display: inline-block; padding: 4px 12px; background: var(--color-bg); border: 1px solid var(--color-border); border-radius: 6px; font-family: var(--font-mono); font-size: 13px; box-shadow: 0 2px 0 var(--color-border);">Space</span></td>
+                            <td>Activate focused button. Select tab in manual mode.</td>
+                            <td><span style="background: var(--color-error-bg); color: var(--color-error); padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: 600;">2.1.1</span></td>
+                        </tr>
+                        <tr>
+                            <td><span style="display: inline-block; padding: 4px 12px; background: var(--color-bg); border: 1px solid var(--color-border); border-radius: 6px; font-family: var(--font-mono); font-size: 13px; box-shadow: 0 2px 0 var(--color-border);">Escape</span></td>
+                            <td>Close info popover, close overflow menu. Return focus to trigger.</td>
+                            <td><span style="background: var(--color-warning-bg); color: var(--color-warning); padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: 600;">2.1.2</span></td>
+                        </tr>
+                        <tr>
+                            <td><span style="display: inline-block; padding: 4px 12px; background: var(--color-bg); border: 1px solid var(--color-border); border-radius: 6px; font-family: var(--font-mono); font-size: 13px; box-shadow: 0 2px 0 var(--color-border);">Delete</span></td>
+                            <td>Dismiss focused notification card</td>
+                            <td><span style="background: var(--color-info-bg); color: var(--color-info); padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: 600;">Best Practice</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Section 8: Actions Before Handoff -->
+        <section class="section">
+            <div class="section-header">
+                <div class="section-number">8</div>
+                <h2 class="section-title">Actions Before Handoff</h2>
+            </div>
+
+            <!-- Critical -->
+            <div style="background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); overflow: hidden; margin-bottom: 20px;">
+                <div style="padding: 16px 24px; background: var(--color-error-bg); border-bottom: 1px solid var(--color-border); font-weight: 600;">
+                    🔴 Critical — Blocking Handoff
+                </div>
+                <div style="padding: 20px 24px; border-bottom: 1px solid var(--color-border-subtle); display: flex; gap: 16px;">
+                    <div style="width: 28px; height: 28px; background: var(--color-error-bg); color: var(--color-error); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; flex-shrink: 0;">1</div>
+                    <div>
+                        <h4 style="font-size: 16px; margin-bottom: 4px;">Define Component Properties <span style="background: var(--color-bg); padding: 2px 8px; border-radius: 4px; font-size: 12px; color: var(--color-text-tertiary); margin-left: 8px;">Handoff</span></h4>
+                        <p style="color: var(--color-text-secondary);">Currently 0 properties defined. Add: accountType, accountHolder, totalValue, performanceAmount, performancePercent, isPositive, availableToInvest, notifications, selectedTab.</p>
+                    </div>
+                </div>
+                <div style="padding: 20px 24px; border-bottom: 1px solid var(--color-border-subtle); display: flex; gap: 16px;">
+                    <div style="width: 28px; height: 28px; background: var(--color-error-bg); color: var(--color-error); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; flex-shrink: 0;">2</div>
+                    <div>
+                        <h4 style="font-size: 16px; margin-bottom: 4px;">Bind Design Tokens <span style="background: var(--color-bg); padding: 2px 8px; border-radius: 4px; font-size: 12px; color: var(--color-text-tertiary); margin-left: 8px;">Theming</span></h4>
+                        <p style="color: var(--color-text-secondary);">All colours (#FAFAFA, #1A1A1A, #C41230), spacing, and typography are hardcoded. Bind to semantic tokens for dark mode and theming support.</p>
+                    </div>
+                </div>
+                <div style="padding: 20px 24px; border-bottom: 1px solid var(--color-border-subtle); display: flex; gap: 16px;">
+                    <div style="width: 28px; height: 28px; background: var(--color-error-bg); color: var(--color-error); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; flex-shrink: 0;">3</div>
+                    <div>
+                        <h4 style="font-size: 16px; margin-bottom: 4px;">Add Focus States for All Interactive Elements <span style="background: var(--color-bg); padding: 2px 8px; border-radius: 4px; font-size: 12px; color: var(--color-text-tertiary); margin-left: 8px;">WCAG 2.4.7</span></h4>
+                        <p style="color: var(--color-text-secondary);">Design visible focus indicators for: Back button, Menu button, Info icon, Invest button, Top Up button, Tabs, Dismiss buttons. Use 2px outline with 2px offset.</p>
+                    </div>
+                </div>
+                <div style="padding: 20px 24px; border-bottom: 1px solid var(--color-border-subtle); display: flex; gap: 16px;">
+                    <div style="width: 28px; height: 28px; background: var(--color-error-bg); color: var(--color-error); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; flex-shrink: 0;">4</div>
+                    <div>
+                        <h4 style="font-size: 16px; margin-bottom: 4px;">Fix All Touch Targets <span style="background: var(--color-bg); padding: 2px 8px; border-radius: 4px; font-size: 12px; color: var(--color-text-tertiary); margin-left: 8px;">WCAG 2.5.5</span></h4>
+                        <p style="color: var(--color-text-secondary);">Back button, Menu button, Info icon, and Dismiss buttons all need 44x44px minimum touch areas. Document tap area expansion in specs.</p>
+                    </div>
+                </div>
+                <div style="padding: 20px 24px; display: flex; gap: 16px;">
+                    <div style="width: 28px; height: 28px; background: var(--color-error-bg); color: var(--color-error); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; flex-shrink: 0;">5</div>
+                    <div>
+                        <h4 style="font-size: 16px; margin-bottom: 4px;">Design Loading State</h4>
+                        <p style="color: var(--color-text-secondary);">Create skeleton placeholder variant for when account data is loading. Include shimmer animation with prefers-reduced-motion support.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- High Priority -->
+            <div style="background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); overflow: hidden; margin-bottom: 20px;">
+                <div style="padding: 16px 24px; background: var(--color-warning-bg); border-bottom: 1px solid var(--color-border); font-weight: 600;">
+                    🟠 High Priority — Should Complete
+                </div>
+                <div style="padding: 20px 24px; border-bottom: 1px solid var(--color-border-subtle); display: flex; gap: 16px;">
+                    <div style="width: 28px; height: 28px; background: var(--color-warning-bg); color: var(--color-warning); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; flex-shrink: 0;">6</div>
+                    <div>
+                        <h4 style="font-size: 16px; margin-bottom: 4px;">Design Button States (Hover, Pressed, Disabled)</h4>
+                        <p style="color: var(--color-text-secondary);">Add hover, pressed, and disabled states for Invest and Top Up buttons.</p>
+                    </div>
+                </div>
+                <div style="padding: 20px 24px; border-bottom: 1px solid var(--color-border-subtle); display: flex; gap: 16px;">
+                    <div style="width: 28px; height: 28px; background: var(--color-warning-bg); color: var(--color-warning); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; flex-shrink: 0;">7</div>
+                    <div>
+                        <h4 style="font-size: 16px; margin-bottom: 4px;">Verify Performance Badge Contrast <span style="background: var(--color-bg); padding: 2px 8px; border-radius: 4px; font-size: 12px; color: var(--color-text-tertiary); margin-left: 8px;">WCAG 1.4.3</span></h4>
+                        <p style="color: var(--color-text-secondary);">Export exact hex values for green text on badge. Confirm ≥4.5:1 contrast ratio. Also design negative (loss) state.</p>
+                    </div>
+                </div>
+                <div style="padding: 20px 24px; border-bottom: 1px solid var(--color-border-subtle); display: flex; gap: 16px;">
+                    <div style="width: 28px; height: 28px; background: var(--color-warning-bg); color: var(--color-warning); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; flex-shrink: 0;">8</div>
+                    <div>
+                        <h4 style="font-size: 16px; margin-bottom: 4px;">Add Secondary Tab Selection Indicator <span style="background: var(--color-bg); padding: 2px 8px; border-radius: 4px; font-size: 12px; color: var(--color-text-tertiary); margin-left: 8px;">WCAG 1.4.1</span></h4>
+                        <p style="color: var(--color-text-secondary);">Don't rely on colour alone. Add underline, border, or bold text weight to selected tab.</p>
+                    </div>
+                </div>
+                <div style="padding: 20px 24px; display: flex; gap: 16px;">
+                    <div style="width: 28px; height: 28px; background: var(--color-warning-bg); color: var(--color-warning); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; flex-shrink: 0;">9</div>
+                    <div>
+                        <h4 style="font-size: 16px; margin-bottom: 4px;">Add Error State</h4>
+                        <p style="color: var(--color-text-secondary);">Design error state for failed data loads. Include error message, illustration, and retry action.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Good -->
+            <div style="background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); overflow: hidden;">
+                <div style="padding: 16px 24px; background: var(--color-success-bg); border-bottom: 1px solid var(--color-border); font-weight: 600;">
+                    🟢 Completed / Good
+                </div>
+                <div style="padding: 20px 24px; border-bottom: 1px solid var(--color-border-subtle); display: flex; gap: 16px;">
+                    <div style="width: 28px; height: 28px; background: var(--color-success-bg); color: var(--color-success); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; flex-shrink: 0;">✓</div>
+                    <div>
+                        <h4 style="font-size: 16px; margin-bottom: 4px;">Primary CTA Well Designed</h4>
+                        <p style="color: var(--color-text-secondary);">Top Up button has good visual hierarchy, full-width design, and clear action label.</p>
+                    </div>
+                </div>
+                <div style="padding: 20px 24px; border-bottom: 1px solid var(--color-border-subtle); display: flex; gap: 16px;">
+                    <div style="width: 28px; height: 28px; background: var(--color-success-bg); color: var(--color-success); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; flex-shrink: 0;">✓</div>
+                    <div>
+                        <h4 style="font-size: 16px; margin-bottom: 4px;">Primary Text Contrast Passes <span style="background: var(--color-bg); padding: 2px 8px; border-radius: 4px; font-size: 12px; color: var(--color-text-tertiary); margin-left: 8px;">15.3:1</span></h4>
+                        <p style="color: var(--color-text-secondary);">#1A1A1A on #FAFAFA exceeds WCAG AA requirements.</p>
+                    </div>
+                </div>
+                <div style="padding: 20px 24px; border-bottom: 1px solid var(--color-border-subtle); display: flex; gap: 16px;">
+                    <div style="width: 28px; height: 28px; background: var(--color-success-bg); color: var(--color-success); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; flex-shrink: 0;">✓</div>
+                    <div>
+                        <h4 style="font-size: 16px; margin-bottom: 4px;">Clear Visual Hierarchy</h4>
+                        <p style="color: var(--color-text-secondary);">Screen has clear information hierarchy: header → portfolio card → actions → tabs → notifications.</p>
+                    </div>
+                </div>
+                <div style="padding: 20px 24px; display: flex; gap: 16px;">
+                    <div style="width: 28px; height: 28px; background: var(--color-success-bg); color: var(--color-success); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; flex-shrink: 0;">✓</div>
+                    <div>
+                        <h4 style="font-size: 16px; margin-bottom: 4px;">Performance Indicator Uses Multiple Cues</h4>
+                        <p style="color: var(--color-text-secondary);">Badge uses colour + arrow icon + text to convey positive performance (not colour alone).</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <span class="footer-text">Account Overview (No Graph) — Design Audit v2.0 (Annotated)</span>
+            <span class="footer-text">WCAG 2.1 AA • UX Laws • Dev Handoff • 14 December 2024</span>
+        </div>
+    </footer>
+</body>
+</html>

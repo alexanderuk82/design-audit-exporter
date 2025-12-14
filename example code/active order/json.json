@@ -1,0 +1,141 @@
+{
+    "name": "Active Order",
+    "description": "",
+    "atomicLevel": "molecule",
+    "figmaUrl": "https://www.figma.com/file/undefined?node-id=40006006%3A1308",
+    "figmaNodeId": "40006006:1308",
+    "propertyDefinitions": [
+        {
+            "name": "Show Cancel Button#40006006:0",
+            "type": "BOOLEAN",
+            "defaultValue": true
+        },
+        {
+            "name": "Title#40006006:1",
+            "type": "TEXT",
+            "defaultValue": "Title"
+        },
+        {
+            "name": "Reference#40006006:2",
+            "type": "TEXT",
+            "defaultValue": "00000000000"
+        },
+        {
+            "name": "Type#40006006:3",
+            "type": "TEXT",
+            "defaultValue": "Buy"
+        },
+        {
+            "name": "Order Type#40006006:4",
+            "type": "TEXT",
+            "defaultValue": "At Best"
+        },
+        {
+            "name": "Quantity#40006006:5",
+            "type": "TEXT",
+            "defaultValue": "100"
+        },
+        {
+            "name": "Price#40006006:6",
+            "type": "TEXT",
+            "defaultValue": "370p"
+        },
+        {
+            "name": "Date Entered#40006006:7",
+            "type": "TEXT",
+            "defaultValue": "23/05/2025"
+        },
+        {
+            "name": "Expiry Date#40006006:8",
+            "type": "TEXT",
+            "defaultValue": "N/A"
+        },
+        {
+            "name": "Value#40006006:9",
+            "type": "TEXT",
+            "defaultValue": "£00.00"
+        },
+        {
+            "name": "State",
+            "type": "VARIANT",
+            "variantOptions": [
+                "Default",
+                "loading"
+            ],
+            "defaultValue": "Default"
+        }
+    ],
+    "variants": [
+        {
+            "name": "State=Default",
+            "properties": {
+                "State": "Default"
+            },
+            "css": {
+                "spacing": {
+                    "paddingLeft": "0px",
+                    "paddingRight": "0px",
+                    "paddingTop": "0px",
+                    "paddingBottom": "24px",
+                    "gap": "16px",
+                    "paddingLeftToken": "",
+                    "paddingRightToken": "",
+                    "paddingTopToken": "",
+                    "paddingBottomToken": "",
+                    "gapToken": ""
+                },
+                "colors": {
+                    "borderColor": "#EDEDED",
+                    "color": "#1A1A1A",
+                    "colorToken": ""
+                },
+                "typography": {
+                    "fontSize": "16px",
+                    "fontFamily": "Open Sans",
+                    "fontStyle": "SemiBold",
+                    "fontWeight": "600",
+                    "lineHeight": "24px",
+                    "letterSpacing": "0%"
+                },
+                "layout": {
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "justifyContent": "flex-start",
+                    "alignItems": "flex-start",
+                    "width": "380px",
+                    "height": "260px"
+                },
+                "effects": {}
+            }
+        },
+        {
+            "name": "State=loading",
+            "properties": {
+                "State": "loading"
+            },
+            "css": {
+                "spacing": {
+                    "paddingLeft": "0px",
+                    "paddingRight": "0px",
+                    "paddingTop": "0px",
+                    "paddingBottom": "24px",
+                    "gap": "16px"
+                },
+                "colors": {
+                    "borderColor": "#EDEDED"
+                },
+                "typography": {},
+                "layout": {
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "justifyContent": "flex-start",
+                    "alignItems": "flex-start",
+                    "width": "380px",
+                    "height": "260px"
+                },
+                "effects": {}
+            }
+        }
+    ],
+    "exportedAt": "2025-12-14T14:40:17.293Z"
+}
