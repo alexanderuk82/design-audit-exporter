@@ -1,0 +1,1956 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Review Card — Design Audit &amp; Handoff</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-bg: #FAFAFA;
+            --color-surface: #FFFFFF;
+            --color-border: #E5E5E5;
+            --color-border-subtle: #F0F0F0;
+            --color-text-primary: #1A1A1A;
+            --color-text-secondary: #525252;
+            --color-text-tertiary: #737373;
+            --color-accent: #0b2130;
+            --color-accent-light: #1a3a4f;
+            --color-accent-subtle: #e8eef2;
+            --color-success: #00875A;
+            --color-success-bg: #E3FCEF;
+            --color-warning: #FF8B00;
+            --color-warning-bg: #FFF4E5;
+            --color-error: #DE350B;
+            --color-error-bg: #FFEBE6;
+            --color-info: #0052CC;
+            --color-info-bg: #DEEBFF;
+            --radius-sm: 6px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+            --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+            --shadow-lg: 0 8px 32px rgba(0,0,0,0.12);
+            --font-sans: 'Inter', system-ui, sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background: var(--color-bg);
+            color: var(--color-text-primary);
+            line-height: 1.6;
+            font-size: 15px;
+        }
+
+        /* Header */
+        .header {
+            background: var(--color-surface);
+            border-bottom: 1px solid var(--color-border);
+            padding: 24px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--color-accent);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        .logo-text {
+            font-weight: 600;
+            font-size: 16px;
+            letter-spacing: -0.02em;
+        }
+
+        .header-meta {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            font-size: 15px;
+            color: var(--color-text-secondary);
+        }
+
+        .header-meta span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: var(--color-surface);
+            padding: 64px 0 80px;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .hero-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        .component-meta {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--color-accent-subtle);
+            color: var(--color-accent);
+            padding: 6px 12px;
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .badge.molecule {
+            background: #EDE9FE;
+            color: #7C3AED;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+            margin-bottom: 16px;
+        }
+
+        .hero-subtitle {
+            font-size: 18px;
+            color: var(--color-text-secondary);
+            max-width: 700px;
+            margin-bottom: 40px;
+        }
+
+        /* Score Cards */
+        .score-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .score-card {
+            background: var(--color-bg);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .score-card.primary {
+            background: var(--color-accent);
+            color: white;
+        }
+
+        .score-card.primary .score-label {
+            color: rgba(255,255,255,0.7);
+        }
+
+        .score-label {
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--color-text-secondary);
+            margin-bottom: 8px;
+        }
+
+        .score-value {
+            font-size: 42px;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            line-height: 1;
+        }
+
+        .score-suffix {
+            font-size: 20px;
+            font-weight: 500;
+            opacity: 0.6;
+        }
+
+        .score-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            margin-top: 12px;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .score-status.success { color: var(--color-success); }
+        .score-status.warning { color: var(--color-warning); }
+        .score-status.error { color: var(--color-error); }
+
+        .score-card.primary .score-status {
+            color: #FCA5A5;
+        }
+
+        .score-card.primary .score-status.good {
+            color: #4ADE80;
+        }
+
+        /* Score Breakdown */
+        .score-breakdown {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            margin-top: 24px;
+        }
+
+        .score-breakdown h4 {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: var(--color-text-secondary);
+        }
+
+        .score-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--color-border-subtle);
+            font-size: 15px;
+        }
+
+        .score-row:last-child {
+            border-bottom: none;
+        }
+
+        .score-row-label {
+            color: var(--color-text-primary);
+        }
+
+        .score-row-value {
+            font-weight: 600;
+            font-family: var(--font-mono);
+            font-size: 15px;
+        }
+
+        .score-row-value.good { color: var(--color-success); }
+        .score-row-value.warn { color: var(--color-warning); }
+        .score-row-value.bad { color: var(--color-error); }
+
+        /* Main Content */
+        .main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 48px 32px 80px;
+        }
+
+        /* Section */
+        .section {
+            margin-bottom: 64px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .section-number {
+            width: 32px;
+            height: 32px;
+            background: var(--color-accent);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+
+        /* Component Info */
+        .component-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+        }
+
+        .info-card {
+            background: var(--color-bg);
+            border-radius: var(--radius-md);
+            padding: 24px;
+        }
+
+        .info-card-title {
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--color-text-tertiary);
+            margin-bottom: 16px;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--color-border-subtle);
+            font-size: 15px;
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            color: var(--color-text-secondary);
+        }
+
+        .info-value {
+            font-weight: 500;
+            font-family: var(--font-mono);
+            font-size: 14px;
+            color: var(--color-accent);
+        }
+
+        .property-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: var(--color-accent-subtle);
+            color: var(--color-accent);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 500;
+            margin: 4px 4px 4px 0;
+        }
+
+        .property-tag.boolean {
+            background: #DBEAFE;
+            color: #1D4ED8;
+        }
+
+        .property-tag.text {
+            background: #FEF3C7;
+            color: #B45309;
+        }
+
+        .property-tag.instance {
+            background: #FCE7F3;
+            color: #BE185D;
+        }
+
+        .property-tag.variant {
+            background: #EDE9FE;
+            color: #7C3AED;
+        }
+
+        .property-tag.number {
+            background: #D1FAE5;
+            color: #065F46;
+        }
+
+        .property-missing {
+            background: var(--color-error-bg);
+            border: 1px dashed var(--color-error);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            text-align: center;
+        }
+
+        .property-missing h4 {
+            color: var(--color-error);
+            font-size: 15px;
+            margin-bottom: 8px;
+        }
+
+        .property-missing p {
+            font-size: 14px;
+            color: var(--color-text-secondary);
+            margin-bottom: 16px;
+        }
+
+        .suggested-props {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+        }
+
+        /* States Grid */
+        .states-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .state-card {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+        }
+
+        .state-card.missing {
+            border: 2px dashed var(--color-error);
+            background: var(--color-error-bg);
+        }
+
+        .state-card-header {
+            padding: 16px 20px;
+            background: var(--color-bg);
+            border-bottom: 1px solid var(--color-border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .state-card.missing .state-card-header {
+            background: var(--color-error-bg);
+        }
+
+        .state-name {
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .state-status {
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 100px;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        .state-status.exists {
+            background: var(--color-success-bg);
+            color: var(--color-success);
+        }
+
+        .state-status.missing {
+            background: var(--color-error-bg);
+            color: var(--color-error);
+        }
+
+        .state-card-body {
+            padding: 20px;
+        }
+
+        .state-preview {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            padding: 20px 16px;
+            background: white;
+            border-radius: 8px;
+            border: 1px solid var(--color-border);
+            margin-bottom: 16px;
+            min-height: 100px;
+        }
+
+        .state-preview.focus {
+            outline: 2px solid var(--color-accent);
+            outline-offset: 2px;
+        }
+
+        .state-preview.hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            transform: translateY(-2px);
+        }
+
+        .state-preview.pressed {
+            transform: scale(0.98);
+            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .state-preview-icon {
+            color: var(--color-warning);
+        }
+
+        .state-preview-text {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--color-text-primary);
+        }
+
+        .state-specs {
+            font-size: 13px;
+            font-family: var(--font-mono);
+            color: var(--color-text-secondary);
+            line-height: 1.8;
+        }
+
+        .state-specs strong {
+            color: var(--color-text-primary);
+            font-weight: 500;
+        }
+
+        /* Platform Comparison */
+        .platform-table-wrapper {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+        }
+
+        .platform-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 15px;
+        }
+
+        .platform-table th {
+            text-align: left;
+            padding: 18px 24px;
+            background: var(--color-accent);
+            color: white;
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .platform-table td {
+            padding: 18px 24px;
+            border-bottom: 1px solid var(--color-border-subtle);
+            vertical-align: top;
+        }
+
+        .platform-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .platform-table tr:hover td {
+            background: var(--color-bg);
+        }
+
+        .platform-label {
+            font-weight: 600;
+            color: var(--color-text-primary);
+        }
+
+        .platform-value {
+            font-family: var(--font-mono);
+            font-size: 14px;
+        }
+
+        .platform-note {
+            font-size: 14px;
+            color: var(--color-text-secondary);
+            margin-top: 6px;
+        }
+
+        /* WCAG Specs */
+        .wcag-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .wcag-card {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            padding: 24px;
+        }
+
+        .wcag-card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .wcag-card-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--color-text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .wcag-badge {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        .wcag-badge.pass {
+            background: var(--color-success-bg);
+            color: var(--color-success);
+        }
+
+        .wcag-badge.fail {
+            background: var(--color-error-bg);
+            color: var(--color-error);
+        }
+
+        .wcag-badge.missing {
+            background: var(--color-error-bg);
+            color: var(--color-error);
+        }
+
+        .wcag-badge.warn {
+            background: var(--color-warning-bg);
+            color: var(--color-warning);
+        }
+
+        .wcag-card-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--color-text-primary);
+            margin-bottom: 4px;
+            font-family: var(--font-mono);
+        }
+
+        .wcag-card-detail {
+            font-size: 15px;
+            color: var(--color-text-secondary);
+        }
+
+        .wcag-card-requirement {
+            font-size: 14px;
+            color: var(--color-text-tertiary);
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid var(--color-border-subtle);
+        }
+
+        .wcag-card-requirement strong {
+            color: var(--color-text-secondary);
+        }
+
+        /* Screen Reader Table */
+        .sr-table-wrapper {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+        }
+
+        .sr-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 15px;
+        }
+
+        .sr-table th {
+            text-align: left;
+            padding: 18px 24px;
+            background: var(--color-accent);
+            color: white;
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .sr-table td {
+            padding: 18px 24px;
+            border-bottom: 1px solid var(--color-border-subtle);
+            vertical-align: top;
+        }
+
+        .sr-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .sr-table tr:hover td {
+            background: var(--color-bg);
+        }
+
+        .element-name {
+            font-weight: 600;
+            color: var(--color-text-primary);
+            font-size: 15px;
+        }
+
+        .sr-announcement {
+            background: #1E1E1E;
+            color: #4ADE80;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-family: var(--font-mono);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .sr-notes {
+            font-size: 14px;
+            color: var(--color-text-tertiary);
+            margin-top: 10px;
+            font-style: italic;
+        }
+
+        /* ARIA Table */
+        .aria-table-wrapper {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+        }
+
+        .aria-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 15px;
+        }
+
+        .aria-table th {
+            text-align: left;
+            padding: 18px 24px;
+            background: var(--color-accent);
+            color: white;
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .aria-table td {
+            padding: 18px 24px;
+            border-bottom: 1px solid var(--color-border-subtle);
+            vertical-align: top;
+        }
+
+        .aria-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .aria-table tr:hover td {
+            background: var(--color-bg);
+        }
+
+        .element-tag {
+            font-family: var(--font-mono);
+            font-size: 14px;
+            background: var(--color-bg);
+            padding: 4px 8px;
+            border-radius: 4px;
+            color: var(--color-accent);
+        }
+
+        .aria-attr {
+            font-family: var(--font-mono);
+            font-size: 13px;
+            background: #FEF3C7;
+            color: #92400E;
+            padding: 4px 8px;
+            border-radius: 4px;
+            display: inline-block;
+            margin: 3px 4px 3px 0;
+        }
+
+        .role-badge {
+            font-family: var(--font-mono);
+            font-size: 14px;
+            background: var(--color-accent-subtle);
+            color: var(--color-accent);
+            padding: 4px 10px;
+            border-radius: 4px;
+        }
+
+        .priority-badge {
+            font-size: 12px;
+            font-weight: 600;
+            padding: 5px 10px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        .priority-badge.critical {
+            background: var(--color-error-bg);
+            color: var(--color-error);
+        }
+
+        .priority-badge.high {
+            background: var(--color-warning-bg);
+            color: var(--color-warning);
+        }
+
+        .priority-badge.medium {
+            background: var(--color-info-bg);
+            color: var(--color-info);
+        }
+
+        /* Keyboard Table */
+        .keyboard-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 15px;
+        }
+
+        .keyboard-table th {
+            text-align: left;
+            padding: 18px 24px;
+            background: var(--color-accent);
+            color: white;
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .keyboard-table td {
+            padding: 18px 24px;
+            border-bottom: 1px solid var(--color-border-subtle);
+            vertical-align: top;
+        }
+
+        .key-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 36px;
+            height: 32px;
+            padding: 0 12px;
+            background: var(--color-bg);
+            border: 1px solid var(--color-border);
+            border-radius: 6px;
+            font-family: var(--font-mono);
+            font-size: 14px;
+            font-weight: 500;
+            box-shadow: 0 2px 0 var(--color-border);
+        }
+
+        /* Checklist */
+        .checklist {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+        }
+
+        .checklist-header {
+            padding: 20px 24px;
+            background: var(--color-bg);
+            border-bottom: 1px solid var(--color-border);
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 18px 24px;
+            border-bottom: 1px solid var(--color-border-subtle);
+        }
+
+        .checklist-item:last-child {
+            border-bottom: none;
+        }
+
+        .checklist-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .checklist-icon.pass {
+            background: var(--color-success-bg);
+            color: var(--color-success);
+        }
+
+        .checklist-icon.fail {
+            background: var(--color-error-bg);
+            color: var(--color-error);
+        }
+
+        .checklist-icon.warn {
+            background: var(--color-warning-bg);
+            color: var(--color-warning);
+        }
+
+        .checklist-content h4 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .checklist-content p {
+            font-size: 15px;
+            color: var(--color-text-secondary);
+            line-height: 1.6;
+        }
+
+        .checklist-wcag {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            background: var(--color-bg);
+            padding: 3px 8px;
+            border-radius: 4px;
+            color: var(--color-text-secondary);
+            margin-left: 8px;
+        }
+
+        /* Issue Callout */
+        .issue-callout {
+            background: var(--color-error-bg);
+            border: 1px solid #FFCDD2;
+            border-radius: var(--radius-md);
+            padding: 24px;
+            margin-top: 24px;
+        }
+
+        .issue-callout-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .issue-callout-header svg {
+            color: var(--color-error);
+            width: 20px;
+            height: 20px;
+        }
+
+        .issue-callout-header h4 {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--color-error);
+        }
+
+        .issue-callout p {
+            font-size: 15px;
+            color: #B71C1C;
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--color-surface);
+            border-top: 1px solid var(--color-border);
+            padding: 32px 0;
+            margin-top: 64px;
+        }
+
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-text {
+            font-size: 15px;
+            color: var(--color-text-secondary);
+        }
+
+        /* Question Callout */
+        .question-callout {
+            background: var(--color-info-bg);
+            border: 1px solid #B3D4FF;
+            border-radius: var(--radius-md);
+            padding: 24px;
+            margin-top: 24px;
+        }
+
+        .question-callout-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .question-callout-header svg {
+            color: var(--color-info);
+            width: 20px;
+            height: 20px;
+        }
+
+        .question-callout-header h4 {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--color-info);
+        }
+
+        .question-callout p {
+            font-size: 15px;
+            color: #0747A6;
+            line-height: 1.6;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .score-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .component-info {
+                grid-template-columns: 1fr;
+            }
+            .states-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .wcag-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+            .score-grid,
+            .states-grid,
+            .wcag-grid {
+                grid-template-columns: 1fr;
+            }
+            .header-meta {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-inner">
+            <div class="logo">
+                <div class="logo-icon">DS</div>
+                <span class="logo-text">Design System Audit</span>
+            </div>
+            <div class="header-meta">
+                <span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                    14 December 2024
+                </span>
+                <span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    Web + Mobile Native
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-inner">
+            <div class="component-meta">
+                <span class="badge">Design Audit</span>
+                <span class="badge molecule">Molecule</span>
+            </div>
+            <h1>Review Card</h1>
+            <p class="hero-subtitle">
+                Design readiness audit for developer handoff. Evaluates UI completeness, WCAG 2.1 AA compliance, and accessibility specifications for both Web and Mobile Native platforms.
+            </p>
+
+            <!-- Score Cards -->
+            <div class="score-grid">
+                <div class="score-card primary">
+                    <div class="score-label">Design Readiness</div>
+                    <div class="score-value">38<span class="score-suffix">/100</span></div>
+                    <div class="score-status">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="15" y1="9" x2="9" y2="15"></line>
+                            <line x1="9" y1="9" x2="15" y2="15"></line>
+                        </svg>
+                        Not Ready
+                    </div>
+                </div>
+                <div class="score-card">
+                    <div class="score-label">States Designed</div>
+                    <div class="score-value">1<span class="score-suffix">/4</span></div>
+                    <div class="score-status error">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                            <circle cx="12" cy="12" r="10"></circle>
+                        </svg>
+                        3 states missing
+                    </div>
+                </div>
+                <div class="score-card">
+                    <div class="score-label">Colour Contrast</div>
+                    <div class="score-value">50<span class="score-suffix">%</span></div>
+                    <div class="score-status warning">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                            <circle cx="12" cy="12" r="10"></circle>
+                        </svg>
+                        Verify 2 elements
+                    </div>
+                </div>
+                <div class="score-card">
+                    <div class="score-label">Token Usage</div>
+                    <div class="score-value">0<span class="score-suffix">%</span></div>
+                    <div class="score-status error">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                            <circle cx="12" cy="12" r="10"></circle>
+                        </svg>
+                        Not tokenised
+                    </div>
+                </div>
+            </div>
+
+            <!-- Score Breakdown -->
+            <div class="score-breakdown">
+                <h4>Score Breakdown</h4>
+                <div class="score-row">
+                    <span class="score-row-label">Default state designed</span>
+                    <span class="score-row-value good">+20 pts</span>
+                </div>
+                <div class="score-row">
+                    <span class="score-row-label">Hover state designed</span>
+                    <span class="score-row-value bad">0 pts (missing)</span>
+                </div>
+                <div class="score-row">
+                    <span class="score-row-label">Focus state designed</span>
+                    <span class="score-row-value bad">0 pts (missing)</span>
+                </div>
+                <div class="score-row">
+                    <span class="score-row-label">Pressed state designed</span>
+                    <span class="score-row-value bad">0 pts (missing)</span>
+                </div>
+                <div class="score-row">
+                    <span class="score-row-label">Uses design tokens correctly</span>
+                    <span class="score-row-value bad">0 pts (not bound)</span>
+                </div>
+                <div class="score-row">
+                    <span class="score-row-label">Colour contrast passes WCAG AA</span>
+                    <span class="score-row-value warn">+5 pts (partial)</span>
+                </div>
+                <div class="score-row">
+                    <span class="score-row-label">Component properties defined</span>
+                    <span class="score-row-value bad">0 pts (none defined)</span>
+                </div>
+                <div class="score-row">
+                    <span class="score-row-label">Typography scales correctly</span>
+                    <span class="score-row-value good">+8 pts</span>
+                </div>
+                <div class="score-row">
+                    <span class="score-row-label">Touch targets adequate</span>
+                    <span class="score-row-value warn">+5 pts (verify stars)</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main">
+        
+        <!-- Section 1: Component Data -->
+        <section class="section">
+            <div class="section-header">
+                <div class="section-number">1</div>
+                <h2 class="section-title">Component Data from Figma</h2>
+            </div>
+
+            <div class="component-info">
+                <div class="info-card">
+                    <div class="info-card-title">Component Metadata</div>
+                    <div class="info-row">
+                        <span class="info-label">Name</span>
+                        <span class="info-value">Review Card</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Atomic Level</span>
+                        <span class="info-value">Molecule</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Node ID</span>
+                        <span class="info-value">2236:16106</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Dimensions</span>
+                        <span class="info-value">240 × 217px</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Min Width</span>
+                        <span class="info-value">240px</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Padding</span>
+                        <span class="info-value">24px (all sides)</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Gap</span>
+                        <span class="info-value">24px</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Border Radius</span>
+                        <span class="info-value">8px</span>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-card-title">Typography</div>
+                    <div class="info-row">
+                        <span class="info-label">Font Family</span>
+                        <span class="info-value">Inter</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Title Size</span>
+                        <span class="info-value">24px</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Title Weight</span>
+                        <span class="info-value">600 (Semi Bold)</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Line Height</span>
+                        <span class="info-value">120%</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Letter Spacing</span>
+                        <span class="info-value">-2%</span>
+                    </div>
+                    
+                    <div class="info-card-title" style="margin-top: 24px;">Colours Used (Hardcoded)</div>
+                    <div class="info-row">
+                        <span class="info-label">Background</span>
+                        <span class="info-value">#FFFFFF</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Border</span>
+                        <span class="info-value">#D9D9D9</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Text</span>
+                        <span class="info-value">#1E1E1E</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="property-missing" style="margin-top: 24px;">
+                <h4>⚠️ No Component Properties Defined</h4>
+                <p>This component has no properties set up in Figma. Developers will need to manually override each layer.</p>
+                <div class="suggested-props">
+                    <span class="property-tag number">rating</span>
+                    <span class="property-tag text">title</span>
+                    <span class="property-tag text">body</span>
+                    <span class="property-tag text">reviewerName</span>
+                    <span class="property-tag instance">reviewerAvatar</span>
+                    <span class="property-tag text">date</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: State Variants -->
+        <section class="section">
+            <div class="section-header">
+                <div class="section-number">2</div>
+                <h2 class="section-title">State Variants Analysis</h2>
+            </div>
+
+            <div class="states-grid">
+                <div class="state-card">
+                    <div class="state-card-header">
+                        <span class="state-name">Default</span>
+                        <span class="state-status exists">Designed</span>
+                    </div>
+                    <div class="state-card-body">
+                        <div class="state-preview">
+                            <svg class="state-preview-icon" width="80" height="16" viewBox="0 0 80 16">
+                                <polygon fill="#F59E0B" points="8 0 10.47 5.04 16 5.87 12 9.79 12.94 15.3 8 12.67 3.06 15.3 4 9.79 0 5.87 5.53 5.04"/>
+                                <polygon fill="#F59E0B" points="24 0 26.47 5.04 32 5.87 28 9.79 28.94 15.3 24 12.67 19.06 15.3 20 9.79 16 5.87 21.53 5.04"/>
+                                <polygon fill="#F59E0B" points="40 0 42.47 5.04 48 5.87 44 9.79 44.94 15.3 40 12.67 35.06 15.3 36 9.79 32 5.87 37.53 5.04"/>
+                                <polygon fill="#F59E0B" points="56 0 58.47 5.04 64 5.87 60 9.79 60.94 15.3 56 12.67 51.06 15.3 52 9.79 48 5.87 53.53 5.04"/>
+                                <polygon fill="#E5E5E5" points="72 0 74.47 5.04 80 5.87 76 9.79 76.94 15.3 72 12.67 67.06 15.3 68 9.79 64 5.87 69.53 5.04"/>
+                            </svg>
+                            <span class="state-preview-text">Review Title</span>
+                        </div>
+                        <div class="state-specs">
+                            <strong>bg:</strong> #FFFFFF<br>
+                            <strong>border:</strong> #D9D9D9<br>
+                            <strong>text:</strong> #1E1E1E
+                        </div>
+                    </div>
+                </div>
+
+                <div class="state-card missing">
+                    <div class="state-card-header">
+                        <span class="state-name">Hover</span>
+                        <span class="state-status missing">Missing</span>
+                    </div>
+                    <div class="state-card-body">
+                        <div class="state-preview hover">
+                            <svg class="state-preview-icon" width="80" height="16" viewBox="0 0 80 16">
+                                <polygon fill="#F59E0B" points="8 0 10.47 5.04 16 5.87 12 9.79 12.94 15.3 8 12.67 3.06 15.3 4 9.79 0 5.87 5.53 5.04"/>
+                                <polygon fill="#F59E0B" points="24 0 26.47 5.04 32 5.87 28 9.79 28.94 15.3 24 12.67 19.06 15.3 20 9.79 16 5.87 21.53 5.04"/>
+                                <polygon fill="#F59E0B" points="40 0 42.47 5.04 48 5.87 44 9.79 44.94 15.3 40 12.67 35.06 15.3 36 9.79 32 5.87 37.53 5.04"/>
+                                <polygon fill="#F59E0B" points="56 0 58.47 5.04 64 5.87 60 9.79 60.94 15.3 56 12.67 51.06 15.3 52 9.79 48 5.87 53.53 5.04"/>
+                                <polygon fill="#E5E5E5" points="72 0 74.47 5.04 80 5.87 76 9.79 76.94 15.3 72 12.67 67.06 15.3 68 9.79 64 5.87 69.53 5.04"/>
+                            </svg>
+                            <span class="state-preview-text">Review Title</span>
+                        </div>
+                        <div class="state-specs">
+                            <strong>Recommended:</strong><br>
+                            Subtle shadow elevation<br>
+                            transform: translateY(-2px)<br>
+                            cursor: pointer
+                        </div>
+                    </div>
+                </div>
+
+                <div class="state-card missing">
+                    <div class="state-card-header">
+                        <span class="state-name">Focus</span>
+                        <span class="state-status missing">Missing</span>
+                    </div>
+                    <div class="state-card-body">
+                        <div class="state-preview focus">
+                            <svg class="state-preview-icon" width="80" height="16" viewBox="0 0 80 16">
+                                <polygon fill="#F59E0B" points="8 0 10.47 5.04 16 5.87 12 9.79 12.94 15.3 8 12.67 3.06 15.3 4 9.79 0 5.87 5.53 5.04"/>
+                                <polygon fill="#F59E0B" points="24 0 26.47 5.04 32 5.87 28 9.79 28.94 15.3 24 12.67 19.06 15.3 20 9.79 16 5.87 21.53 5.04"/>
+                                <polygon fill="#F59E0B" points="40 0 42.47 5.04 48 5.87 44 9.79 44.94 15.3 40 12.67 35.06 15.3 36 9.79 32 5.87 37.53 5.04"/>
+                                <polygon fill="#F59E0B" points="56 0 58.47 5.04 64 5.87 60 9.79 60.94 15.3 56 12.67 51.06 15.3 52 9.79 48 5.87 53.53 5.04"/>
+                                <polygon fill="#E5E5E5" points="72 0 74.47 5.04 80 5.87 76 9.79 76.94 15.3 72 12.67 67.06 15.3 68 9.79 64 5.87 69.53 5.04"/>
+                            </svg>
+                            <span class="state-preview-text">Review Title</span>
+                        </div>
+                        <div class="state-specs">
+                            <strong>Recommended:</strong><br>
+                            outline: 2px solid brand<br>
+                            offset: 2px<br>
+                            background: subtle tint
+                        </div>
+                    </div>
+                </div>
+
+                <div class="state-card missing">
+                    <div class="state-card-header">
+                        <span class="state-name">Pressed</span>
+                        <span class="state-status missing">Missing</span>
+                    </div>
+                    <div class="state-card-body">
+                        <div class="state-preview pressed">
+                            <svg class="state-preview-icon" width="80" height="16" viewBox="0 0 80 16">
+                                <polygon fill="#F59E0B" points="8 0 10.47 5.04 16 5.87 12 9.79 12.94 15.3 8 12.67 3.06 15.3 4 9.79 0 5.87 5.53 5.04"/>
+                                <polygon fill="#F59E0B" points="24 0 26.47 5.04 32 5.87 28 9.79 28.94 15.3 24 12.67 19.06 15.3 20 9.79 16 5.87 21.53 5.04"/>
+                                <polygon fill="#F59E0B" points="40 0 42.47 5.04 48 5.87 44 9.79 44.94 15.3 40 12.67 35.06 15.3 36 9.79 32 5.87 37.53 5.04"/>
+                                <polygon fill="#F59E0B" points="56 0 58.47 5.04 64 5.87 60 9.79 60.94 15.3 56 12.67 51.06 15.3 52 9.79 48 5.87 53.53 5.04"/>
+                                <polygon fill="#E5E5E5" points="72 0 74.47 5.04 80 5.87 76 9.79 76.94 15.3 72 12.67 67.06 15.3 68 9.79 64 5.87 69.53 5.04"/>
+                            </svg>
+                            <span class="state-preview-text">Review Title</span>
+                        </div>
+                        <div class="state-specs">
+                            <strong>Recommended:</strong><br>
+                            transform: scale(0.98)<br>
+                            box-shadow: smaller<br>
+                            For mobile touch feedback
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-callout">
+                <div class="question-callout-header">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                        <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                    </svg>
+                    <h4>Key Question: Is this card interactive?</h4>
+                </div>
+                <p><strong>If clickable</strong> (links to full review): Hover, Focus, and Pressed states are <strong>mandatory</strong>. Focus state is required for WCAG 2.4.7.<br>
+                <strong>If display-only</strong>: States are less critical, but component properties are still needed.</p>
+            </div>
+        </section>
+
+        <!-- Section 3: Web vs Mobile Native -->
+        <section class="section">
+            <div class="section-header">
+                <div class="section-number">3</div>
+                <h2 class="section-title">Platform Requirements — Web vs Mobile Native</h2>
+            </div>
+
+            <div class="platform-table-wrapper">
+                <table class="platform-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 200px;">Requirement</th>
+                            <th>Web</th>
+                            <th>iOS Native</th>
+                            <th>Android Native</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="platform-label">Touch Target (Stars)</span></td>
+                            <td>
+                                <span class="platform-value">44 × 44px minimum</span>
+                                <p class="platform-note">If stars are tappable</p>
+                            </td>
+                            <td>
+                                <span class="platform-value">44 × 44pt minimum</span>
+                                <p class="platform-note">Apple HIG requirement</p>
+                            </td>
+                            <td>
+                                <span class="platform-value">48 × 48dp minimum</span>
+                                <p class="platform-note">Material Design guideline</p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="platform-label">Hover State</span></td>
+                            <td>
+                                <span class="platform-value">Required if clickable</span>
+                                <p class="platform-note">Shadow elevation on hover</p>
+                            </td>
+                            <td>
+                                <span class="platform-value">Not applicable</span>
+                                <p class="platform-note">No hover on touch devices</p>
+                            </td>
+                            <td>
+                                <span class="platform-value">Not applicable</span>
+                                <p class="platform-note">No hover on touch devices</p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="platform-label">Focus State</span></td>
+                            <td>
+                                <span class="platform-value">Keyboard focus ring</span>
+                                <p class="platform-note">2px outline, visible contrast</p>
+                            </td>
+                            <td>
+                                <span class="platform-value">VoiceOver focus</span>
+                                <p class="platform-note">System provides highlight</p>
+                            </td>
+                            <td>
+                                <span class="platform-value">TalkBack focus</span>
+                                <p class="platform-note">System provides highlight</p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="platform-label">Pressed State</span></td>
+                            <td>
+                                <span class="platform-value">Optional (:active)</span>
+                                <p class="platform-note">Brief visual on click</p>
+                            </td>
+                            <td>
+                                <span class="platform-value">Required</span>
+                                <p class="platform-note">Highlight on touch down</p>
+                            </td>
+                            <td>
+                                <span class="platform-value">Required (ripple)</span>
+                                <p class="platform-note">Material ripple effect</p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="platform-label">Card Min Width</span></td>
+                            <td>
+                                <span class="platform-value">240px ✓</span>
+                                <p class="platform-note">Current value OK</p>
+                            </td>
+                            <td>
+                                <span class="platform-value">240pt</span>
+                                <p class="platform-note">Convert to points</p>
+                            </td>
+                            <td>
+                                <span class="platform-value">240dp</span>
+                                <p class="platform-note">Convert to dp</p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="platform-label">Title Font Size</span></td>
+                            <td>
+                                <span class="platform-value">24px ✓</span>
+                                <p class="platform-note">Large text (≥18pt)</p>
+                            </td>
+                            <td>
+                                <span class="platform-value">24pt</span>
+                                <p class="platform-note">Supports Dynamic Type</p>
+                            </td>
+                            <td>
+                                <span class="platform-value">24sp</span>
+                                <p class="platform-note">Scales with system</p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="platform-label">Star Rating</span></td>
+                            <td>
+                                <span class="platform-value">aria-label required</span>
+                                <p class="platform-note">"4 out of 5 stars"</p>
+                            </td>
+                            <td>
+                                <span class="platform-value">accessibilityLabel</span>
+                                <p class="platform-note">"4 out of 5 stars"</p>
+                            </td>
+                            <td>
+                                <span class="platform-value">contentDescription</span>
+                                <p class="platform-note">"4 of 5 stars"</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Section 4: WCAG Compliance -->
+        <section class="section">
+            <div class="section-header">
+                <div class="section-number">4</div>
+                <h2 class="section-title">WCAG 2.1 AA Compliance</h2>
+            </div>
+
+            <div class="wcag-grid">
+                <div class="wcag-card">
+                    <div class="wcag-card-header">
+                        <span class="wcag-card-title">Title Text</span>
+                        <span class="wcag-badge pass">Pass</span>
+                    </div>
+                    <div class="wcag-card-value">16.1:1</div>
+                    <div class="wcag-card-detail">#1E1E1E on #FFFFFF</div>
+                    <div class="wcag-card-requirement"><strong>Required:</strong> ≥3:1 for large text (≥18pt)</div>
+                </div>
+
+                <div class="wcag-card">
+                    <div class="wcag-card-header">
+                        <span class="wcag-card-title">Body Text</span>
+                        <span class="wcag-badge pass">Pass</span>
+                    </div>
+                    <div class="wcag-card-value">16.1:1</div>
+                    <div class="wcag-card-detail">#1E1E1E on #FFFFFF</div>
+                    <div class="wcag-card-requirement"><strong>Required:</strong> ≥4.5:1 for normal text</div>
+                </div>
+
+                <div class="wcag-card">
+                    <div class="wcag-card-header">
+                        <span class="wcag-card-title">Reviewer Name</span>
+                        <span class="wcag-badge warn">Verify</span>
+                    </div>
+                    <div class="wcag-card-value">~3.5:1</div>
+                    <div class="wcag-card-detail">Teal on #FFFFFF (est.)</div>
+                    <div class="wcag-card-requirement"><strong>Required:</strong> ≥4.5:1 — may fail for normal text</div>
+                </div>
+
+                <div class="wcag-card">
+                    <div class="wcag-card-header">
+                        <span class="wcag-card-title">Date Text</span>
+                        <span class="wcag-badge warn">Verify</span>
+                    </div>
+                    <div class="wcag-card-value">~3.5:1</div>
+                    <div class="wcag-card-detail">Grey on #FFFFFF (est.)</div>
+                    <div class="wcag-card-requirement"><strong>Required:</strong> ≥4.5:1 — may fail for normal text</div>
+                </div>
+
+                <div class="wcag-card">
+                    <div class="wcag-card-header">
+                        <span class="wcag-card-title">Star Rating</span>
+                        <span class="wcag-badge warn">Needs A11y</span>
+                    </div>
+                    <div class="wcag-card-value">—</div>
+                    <div class="wcag-card-detail">Visual only, needs text alternative</div>
+                    <div class="wcag-card-requirement"><strong>Required:</strong> WCAG 1.1.1 — programmatic value</div>
+                </div>
+
+                <div class="wcag-card">
+                    <div class="wcag-card-header">
+                        <span class="wcag-card-title">Focus Indicator</span>
+                        <span class="wcag-badge missing">Missing</span>
+                    </div>
+                    <div class="wcag-card-value">—</div>
+                    <div class="wcag-card-detail">No focus state in design</div>
+                    <div class="wcag-card-requirement"><strong>Required:</strong> WCAG 2.4.7 Focus Visible</div>
+                </div>
+            </div>
+
+            <div class="issue-callout">
+                <div class="issue-callout-header">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="15" y1="9" x2="9" y2="15"></line>
+                        <line x1="9" y1="9" x2="15" y2="15"></line>
+                    </svg>
+                    <h4>Critical: Star Rating Accessibility</h4>
+                </div>
+                <p>Empty star icons alone do not convey the rating value to screen reader users. The rating must be programmatically exposed using aria-label, role="img", or a visually hidden text element. See Section 5 for implementation.</p>
+            </div>
+        </section>
+
+        <!-- Section 5: Screen Reader Announcements -->
+        <section class="section">
+            <div class="section-header">
+                <div class="section-number">5</div>
+                <h2 class="section-title">Screen Reader Announcements</h2>
+            </div>
+
+            <div class="sr-table-wrapper">
+                <table class="sr-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 200px;">Element / State</th>
+                            <th>What Screen Reader Should Announce</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="element-name">Review Card (Complete)</span></td>
+                            <td>
+                                <div class="sr-announcement">"[Rating] out of 5 stars. [Title]. [Body]. Review by [Name], [Date]"</div>
+                                <p class="sr-notes">Example: "4 out of 5 stars. Great product. Exceeded my expectations. Review by Sarah Johnson, December 2024"</p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="element-name">Star Rating</span></td>
+                            <td>
+                                <div class="sr-announcement">"[X] out of 5 stars"</div>
+                                <p class="sr-notes">Use role="img" with aria-label, or visually hidden text. Individual star icons should have aria-hidden="true".</p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="element-name">Review Title</span></td>
+                            <td>
+                                <div class="sr-announcement">"[Title text], heading level 3"</div>
+                                <p class="sr-notes">Should be a semantic heading (h3) within the card context.</p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="element-name">Reviewer Avatar</span></td>
+                            <td>
+                                <div class="sr-announcement">(Silent — decorative) OR "[Name]"</div>
+                                <p class="sr-notes">If avatar is decorative and name is visible, use alt="" or aria-hidden="true". If avatar conveys identity, use alt="[Name]".</p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="element-name">Card as Link</span></td>
+                            <td>
+                                <div class="sr-announcement">"[Rating] stars: [Title] by [Name]. Link. Double tap to read full review"</div>
+                                <p class="sr-notes">If the entire card is clickable, combine all content into a single accessible name.</p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="element-name">iOS VoiceOver</span></td>
+                            <td>
+                                <div class="sr-announcement">"[accessibilityLabel]"</div>
+                                <p class="sr-notes">Set accessibilityLabel = "4 stars. Great product by Sarah Johnson". Add accessibilityHint for actions.</p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="element-name">Android TalkBack</span></td>
+                            <td>
+                                <div class="sr-announcement">"[contentDescription]"</div>
+                                <p class="sr-notes">Set contentDescription = "4 of 5 stars. Great product. Review by Sarah Johnson, December 2024".</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Section 6: ARIA Attributes -->
+        <section class="section">
+            <div class="section-header">
+                <div class="section-number">6</div>
+                <h2 class="section-title">ARIA Attributes for Web</h2>
+            </div>
+
+            <div class="aria-table-wrapper">
+                <table class="aria-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 180px;">Element</th>
+                            <th style="width: 120px;">Semantic Tag</th>
+                            <th style="width: 100px;">Role</th>
+                            <th>Required Attributes</th>
+                            <th style="width: 90px;">Priority</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="element-name">Card Container</span></td>
+                            <td><span class="element-tag">&lt;article&gt;</span></td>
+                            <td>—</td>
+                            <td>
+                                <p style="font-size: 14px; color: var(--color-text-secondary);">Semantic article element for self-contained review content.</p>
+                            </td>
+                            <td><span class="priority-badge high">High</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="element-name">Star Rating</span></td>
+                            <td><span class="element-tag">&lt;div&gt;</span></td>
+                            <td><span class="role-badge">img</span></td>
+                            <td>
+                                <span class="aria-attr">role="img"</span>
+                                <span class="aria-attr">aria-label="4 out of 5 stars"</span>
+                                <p style="margin-top: 8px; font-size: 14px; color: var(--color-text-secondary);">Dynamic label based on rating value.</p>
+                            </td>
+                            <td><span class="priority-badge critical">Critical</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="element-name">Star Icons</span></td>
+                            <td><span class="element-tag">&lt;svg&gt;</span></td>
+                            <td><span class="role-badge">presentation</span></td>
+                            <td>
+                                <span class="aria-attr">aria-hidden="true"</span>
+                                <span class="aria-attr">focusable="false"</span>
+                            </td>
+                            <td><span class="priority-badge critical">Critical</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="element-name">Review Title</span></td>
+                            <td><span class="element-tag">&lt;h3&gt;</span></td>
+                            <td>—</td>
+                            <td>
+                                <p style="font-size: 14px; color: var(--color-text-secondary);">Semantic heading for document outline. Level depends on page structure.</p>
+                            </td>
+                            <td><span class="priority-badge high">High</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="element-name">Avatar Image</span></td>
+                            <td><span class="element-tag">&lt;img&gt;</span></td>
+                            <td>—</td>
+                            <td>
+                                <span class="aria-attr">alt=""</span>
+                                <p style="margin-top: 8px; font-size: 14px; color: var(--color-text-secondary);">Decorative if name is visible. Use alt="" (empty).</p>
+                            </td>
+                            <td><span class="priority-badge medium">Medium</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="element-name">Date</span></td>
+                            <td><span class="element-tag">&lt;time&gt;</span></td>
+                            <td>—</td>
+                            <td>
+                                <span class="aria-attr">datetime="2024-12-14"</span>
+                                <p style="margin-top: 8px; font-size: 14px; color: var(--color-text-secondary);">Machine-readable date format.</p>
+                            </td>
+                            <td><span class="priority-badge medium">Medium</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="element-name">Card as Link</span></td>
+                            <td><span class="element-tag">&lt;a&gt;</span></td>
+                            <td>—</td>
+                            <td>
+                                <span class="aria-attr">aria-label="4 stars: [Title]. Read full review"</span>
+                                <p style="margin-top: 8px; font-size: 14px; color: var(--color-text-secondary);">If entire card links to full review. Child elements use aria-hidden.</p>
+                            </td>
+                            <td><span class="priority-badge critical">Critical</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Section 7: Keyboard Interaction -->
+        <section class="section">
+            <div class="section-header">
+                <div class="section-number">7</div>
+                <h2 class="section-title">Keyboard Interaction (Web)</h2>
+            </div>
+
+            <div class="aria-table-wrapper">
+                <table class="keyboard-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 150px;">Key</th>
+                            <th>Expected Behaviour</th>
+                            <th style="width: 100px;">Required</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="key-badge">Tab</span></td>
+                            <td>Focus the card (if interactive). If display-only, skip to next focusable element.</td>
+                            <td><span class="priority-badge critical">Yes</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="key-badge">Enter</span></td>
+                            <td>Activate card link — navigate to full review page.</td>
+                            <td><span class="priority-badge critical">If link</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="key-badge">Space</span></td>
+                            <td>Same as Enter for links. Scroll page if not focused on interactive element.</td>
+                            <td><span class="priority-badge high">If link</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="question-callout" style="margin-top: 24px;">
+                <div class="question-callout-header">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                        <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                    </svg>
+                    <h4>Simple Keyboard Needs</h4>
+                </div>
+                <p>If this is a display-only card, it doesn't need to be in the tab order. If it links to a full review, it should be a single focusable link with clear focus styling.</p>
+            </div>
+        </section>
+
+        <!-- Section 8: Actions Before Handoff -->
+        <section class="section">
+            <div class="section-header">
+                <div class="section-number">8</div>
+                <h2 class="section-title">Actions Before Handoff</h2>
+            </div>
+
+            <div class="checklist">
+                <div class="checklist-header">🔴 Critical — Blocking Handoff</div>
+                
+                <div class="checklist-item">
+                    <div class="checklist-icon fail">1</div>
+                    <div class="checklist-content">
+                        <h4>Define Component Properties</h4>
+                        <p>Add TEXT properties for title, body, reviewerName, date. Add NUMBER or custom property for rating. Add INSTANCE_SWAP for avatar. Without these, the component is unusable at scale.</p>
+                    </div>
+                </div>
+
+                <div class="checklist-item">
+                    <div class="checklist-icon fail">2</div>
+                    <div class="checklist-content">
+                        <h4>Clarify Interactivity<span class="checklist-wcag">Decision</span></h4>
+                        <p>Confirm with design team: Is this card clickable (links to full review)? This determines whether Hover, Focus, and Pressed states are mandatory.</p>
+                    </div>
+                </div>
+
+                <div class="checklist-item">
+                    <div class="checklist-icon fail">3</div>
+                    <div class="checklist-content">
+                        <h4>Document Star Rating Accessibility<span class="checklist-wcag">1.1.1</span></h4>
+                        <p>Specify how the rating value (e.g., "4 out of 5 stars") should be exposed to assistive technology. Stars alone are not accessible.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="checklist" style="margin-top: 20px;">
+                <div class="checklist-header">🟠 High Priority — Should Complete</div>
+                
+                <div class="checklist-item">
+                    <div class="checklist-icon warn">4</div>
+                    <div class="checklist-content">
+                        <h4>Verify Contrast: Reviewer Name & Date</h4>
+                        <p>Export exact hex values from Figma. Confirm teal name text and grey date text meet ≥4.5:1 ratio against white background.</p>
+                    </div>
+                </div>
+
+                <div class="checklist-item">
+                    <div class="checklist-icon warn">5</div>
+                    <div class="checklist-content">
+                        <h4>Bind Design Tokens</h4>
+                        <p>Connect all colours (background, border, text), spacing (padding, gap), and typography to semantic tokens in Figma. Currently all values are hardcoded.</p>
+                    </div>
+                </div>
+
+                <div class="checklist-item">
+                    <div class="checklist-icon warn">6</div>
+                    <div class="checklist-content">
+                        <h4>Add Focus State (if interactive)<span class="checklist-wcag">2.4.7</span></h4>
+                        <p>Create a State="Focus" variant with 2px outline, brand colour, 2px offset. Required for WCAG 2.4.7 Focus Visible.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="checklist" style="margin-top: 20px;">
+                <div class="checklist-header">🟢 Optional — Nice to Have</div>
+                
+                <div class="checklist-item">
+                    <div class="checklist-icon pass">7</div>
+                    <div class="checklist-content">
+                        <h4>Add Hover State (Web)</h4>
+                        <p>Design subtle elevation or background tint for mouse hover feedback.</p>
+                    </div>
+                </div>
+
+                <div class="checklist-item">
+                    <div class="checklist-icon pass">8</div>
+                    <div class="checklist-content">
+                        <h4>Add Pressed State (Mobile)</h4>
+                        <p>Design touch-down feedback for iOS/Android native implementations.</p>
+                    </div>
+                </div>
+
+                <div class="checklist-item">
+                    <div class="checklist-icon pass">9</div>
+                    <div class="checklist-content">
+                        <h4>Add Loading/Skeleton State</h4>
+                        <p>Design a skeleton variant for async content loading.</p>
+                    </div>
+                </div>
+
+                <div class="checklist-item">
+                    <div class="checklist-icon pass">10</div>
+                    <div class="checklist-content">
+                        <h4>Consider Responsive Width</h4>
+                        <p>Current fixed 240px minimum may need flexibility for different layouts.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <span class="footer-text">Review Card — Design Audit Report v1.0</span>
+            <span class="footer-text">WCAG 2.1 AA • Web + Mobile Native • 14 December 2024</span>
+        </div>
+    </footer>
+</body>
+</html>

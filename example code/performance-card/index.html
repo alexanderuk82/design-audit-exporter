@@ -1,0 +1,2125 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Performance Card — Design Audit & Handoff</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-bg: #FAFAFA;
+            --color-surface: #FFFFFF;
+            --color-border: #E5E5E5;
+            --color-border-subtle: #F0F0F0;
+            --color-text-primary: #1A1A1A;
+            --color-text-secondary: #525252;
+            --color-text-tertiary: #737373;
+            --color-accent: #0b2130;
+            --color-accent-light: #163144;
+            --color-accent-subtle: #FEE8EC;
+            --color-success: #00875A;
+            --color-success-bg: #E3FCEF;
+            --color-warning: #FF8B00;
+            --color-warning-bg: #FFF4E5;
+            --color-error: #DE350B;
+            --color-error-bg: #FFEBE6;
+            --color-info: #0052CC;
+            --color-info-bg: #DEEBFF;
+            --radius-sm: 6px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+            --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+            --shadow-lg: 0 8px 32px rgba(0,0,0,0.12);
+            --font-sans: 'Inter', system-ui, sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background: var(--color-bg);
+            color: var(--color-text-primary);
+            line-height: 1.6;
+            font-size: 15px;
+        }
+
+        /* Header */
+        .header {
+            background: var(--color-surface);
+            border-bottom: 1px solid var(--color-border);
+            padding: 24px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--color-accent);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        .logo-text {
+            font-weight: 600;
+            font-size: 16px;
+            letter-spacing: -0.02em;
+        }
+
+        .header-meta {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            font-size: 15px;
+            color: var(--color-text-secondary);
+        }
+
+        .header-meta span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: var(--color-surface);
+            padding: 64px 0 80px;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .hero-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        .component-meta {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--color-accent-subtle);
+            color: var(--color-accent);
+            padding: 6px 12px;
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .badge.molecule {
+            background: #EDE9FE;
+            color: #7C3AED;
+        }
+
+        .badge.organism {
+            background: #FEF3C7;
+            color: #B45309;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+            margin-bottom: 16px;
+        }
+
+        .hero-subtitle {
+            font-size: 18px;
+            color: var(--color-text-secondary);
+            max-width: 700px;
+            margin-bottom: 40px;
+        }
+
+        /* Score Cards */
+        .score-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .score-card {
+            background: var(--color-bg);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .score-card.primary {
+            background: var(--color-accent);
+            color: white;
+        }
+
+        .score-card.primary .score-label {
+            color: rgba(255,255,255,0.7);
+        }
+
+        .score-label {
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--color-text-secondary);
+            margin-bottom: 8px;
+        }
+
+        .score-value {
+            font-size: 42px;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            line-height: 1;
+        }
+
+        .score-suffix {
+            font-size: 20px;
+            font-weight: 500;
+            opacity: 0.6;
+        }
+
+        .score-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            margin-top: 12px;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .score-status.success { color: var(--color-success); }
+        .score-status.warning { color: var(--color-warning); }
+        .score-status.error { color: var(--color-error); }
+
+        .score-card.primary .score-status {
+            color: #FCA5A5;
+        }
+
+        .score-card.primary .score-status.good {
+            color: #4ADE80;
+        }
+
+        /* Score Breakdown */
+        .score-breakdown {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            margin-top: 24px;
+        }
+
+        .score-breakdown h4 {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: var(--color-text-secondary);
+        }
+
+        .score-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--color-border-subtle);
+            font-size: 15px;
+        }
+
+        .score-row:last-child {
+            border-bottom: none;
+        }
+
+        .score-row-label {
+            color: var(--color-text-primary);
+        }
+
+        .score-row-value {
+            font-weight: 600;
+            font-family: var(--font-mono);
+            font-size: 15px;
+        }
+
+        .score-row-value.good { color: var(--color-success); }
+        .score-row-value.warn { color: var(--color-warning); }
+        .score-row-value.bad { color: var(--color-error); }
+
+        /* Main Content */
+        .main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 48px 32px 80px;
+        }
+
+        /* Section */
+        .section {
+            margin-bottom: 64px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .section-number {
+            width: 32px;
+            height: 32px;
+            background: var(--color-accent);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+
+        /* Component Info */
+        .component-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+        }
+
+        .info-card {
+            background: var(--color-bg);
+            border-radius: var(--radius-md);
+            padding: 24px;
+        }
+
+        .info-card-title {
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--color-text-tertiary);
+            margin-bottom: 16px;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--color-border-subtle);
+            font-size: 15px;
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            color: var(--color-text-secondary);
+        }
+
+        .info-value {
+            font-weight: 500;
+            font-family: var(--font-mono);
+            font-size: 14px;
+            color: var(--color-accent);
+        }
+
+        .property-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: var(--color-accent-subtle);
+            color: var(--color-accent);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 500;
+            margin: 4px 4px 4px 0;
+        }
+
+        .property-tag.boolean {
+            background: #DBEAFE;
+            color: #1D4ED8;
+        }
+
+        .property-tag.text {
+            background: #FEF3C7;
+            color: #B45309;
+        }
+
+        .property-tag.instance {
+            background: #FCE7F3;
+            color: #BE185D;
+        }
+
+        .property-tag.variant {
+            background: #EDE9FE;
+            color: #7C3AED;
+        }
+
+        .property-tag.number {
+            background: #D1FAE5;
+            color: #065F46;
+        }
+
+        .property-success {
+            background: var(--color-success-bg);
+            border: 1px solid #A7F3D0;
+            border-radius: var(--radius-md);
+            padding: 20px;
+        }
+
+        .property-success h4 {
+            color: var(--color-success);
+            font-size: 15px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .property-success p {
+            font-size: 14px;
+            color: var(--color-text-secondary);
+            margin-bottom: 12px;
+        }
+
+        /* States Grid */
+        .states-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .state-card {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+        }
+
+        .state-card.missing {
+            border: 2px dashed var(--color-error);
+            background: var(--color-error-bg);
+        }
+
+        .state-card-header {
+            padding: 16px 20px;
+            background: var(--color-bg);
+            border-bottom: 1px solid var(--color-border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .state-card.missing .state-card-header {
+            background: var(--color-error-bg);
+        }
+
+        .state-name {
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .state-status {
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 100px;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        .state-status.exists {
+            background: var(--color-success-bg);
+            color: var(--color-success);
+        }
+
+        .state-status.missing {
+            background: var(--color-error-bg);
+            color: var(--color-error);
+        }
+
+        .state-card-body {
+            padding: 20px;
+        }
+
+        .state-preview {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            padding: 20px 16px;
+            background: white;
+            border-radius: 8px;
+            border: 1px solid var(--color-border);
+            margin-bottom: 16px;
+            min-height: 100px;
+        }
+
+        .state-preview.focus {
+            outline: 2px solid var(--color-accent);
+            outline-offset: 2px;
+        }
+
+        .state-preview.hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            transform: translateY(-2px);
+        }
+
+        .state-preview.pressed {
+            transform: scale(0.98);
+            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .state-preview-icon {
+            color: var(--color-accent);
+        }
+
+        .state-preview-text {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--color-text-primary);
+        }
+
+        .state-specs {
+            font-size: 13px;
+            font-family: var(--font-mono);
+            color: var(--color-text-secondary);
+            line-height: 1.8;
+        }
+
+        .state-specs strong {
+            color: var(--color-text-primary);
+            font-weight: 500;
+        }
+
+        /* Platform Comparison */
+        .platform-table-wrapper {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+        }
+
+        .platform-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 15px;
+        }
+
+        .platform-table th {
+            text-align: left;
+            padding: 18px 24px;
+            background: var(--color-accent);
+            color: white;
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .platform-table td {
+            padding: 18px 24px;
+            border-bottom: 1px solid var(--color-border-subtle);
+            vertical-align: top;
+        }
+
+        .platform-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .platform-table tr:hover td {
+            background: var(--color-bg);
+        }
+
+        .platform-label {
+            font-weight: 600;
+            color: var(--color-text-primary);
+        }
+
+        .platform-value {
+            font-family: var(--font-mono);
+            font-size: 14px;
+        }
+
+        .platform-note {
+            font-size: 14px;
+            color: var(--color-text-secondary);
+            margin-top: 6px;
+        }
+
+        /* WCAG Specs */
+        .wcag-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .wcag-card {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            padding: 24px;
+        }
+
+        .wcag-card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .wcag-card-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--color-text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .wcag-badge {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        .wcag-badge.pass {
+            background: var(--color-success-bg);
+            color: var(--color-success);
+        }
+
+        .wcag-badge.fail {
+            background: var(--color-error-bg);
+            color: var(--color-error);
+        }
+
+        .wcag-badge.missing {
+            background: var(--color-error-bg);
+            color: var(--color-error);
+        }
+
+        .wcag-badge.warn {
+            background: var(--color-warning-bg);
+            color: var(--color-warning);
+        }
+
+        .wcag-card-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--color-text-primary);
+            margin-bottom: 4px;
+            font-family: var(--font-mono);
+        }
+
+        .wcag-card-detail {
+            font-size: 15px;
+            color: var(--color-text-secondary);
+        }
+
+        .wcag-card-requirement {
+            font-size: 14px;
+            color: var(--color-text-tertiary);
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid var(--color-border-subtle);
+        }
+
+        .wcag-card-requirement strong {
+            color: var(--color-text-secondary);
+        }
+
+        /* Screen Reader Table */
+        .sr-table-wrapper {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+        }
+
+        .sr-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 15px;
+        }
+
+        .sr-table th {
+            text-align: left;
+            padding: 18px 24px;
+            background: var(--color-accent);
+            color: white;
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .sr-table td {
+            padding: 18px 24px;
+            border-bottom: 1px solid var(--color-border-subtle);
+            vertical-align: top;
+        }
+
+        .sr-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .sr-table tr:hover td {
+            background: var(--color-bg);
+        }
+
+        .element-name {
+            font-weight: 600;
+            color: var(--color-text-primary);
+            font-size: 15px;
+        }
+
+        .sr-announcement {
+            background: #1E1E1E;
+            color: #4ADE80;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-family: var(--font-mono);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .sr-notes {
+            font-size: 14px;
+            color: var(--color-text-tertiary);
+            margin-top: 10px;
+            font-style: italic;
+        }
+
+        /* ARIA Table */
+        .aria-table-wrapper {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+        }
+
+        .aria-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 15px;
+        }
+
+        .aria-table th {
+            text-align: left;
+            padding: 18px 24px;
+            background: var(--color-accent);
+            color: white;
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .aria-table td {
+            padding: 18px 24px;
+            border-bottom: 1px solid var(--color-border-subtle);
+            vertical-align: top;
+        }
+
+        .aria-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .aria-table tr:hover td {
+            background: var(--color-bg);
+        }
+
+        .element-tag {
+            font-family: var(--font-mono);
+            font-size: 14px;
+            background: var(--color-bg);
+            padding: 4px 8px;
+            border-radius: 4px;
+            color: var(--color-accent);
+        }
+
+        .aria-attr {
+            font-family: var(--font-mono);
+            font-size: 13px;
+            background: #FEF3C7;
+            color: #92400E;
+            padding: 4px 8px;
+            border-radius: 4px;
+            display: inline-block;
+            margin: 3px 4px 3px 0;
+        }
+
+        .role-badge {
+            font-family: var(--font-mono);
+            font-size: 14px;
+            background: var(--color-accent-subtle);
+            color: var(--color-accent);
+            padding: 4px 10px;
+            border-radius: 4px;
+        }
+
+        .priority-badge {
+            font-size: 12px;
+            font-weight: 600;
+            padding: 5px 10px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        .priority-badge.critical {
+            background: var(--color-error-bg);
+            color: var(--color-error);
+        }
+
+        .priority-badge.high {
+            background: var(--color-warning-bg);
+            color: var(--color-warning);
+        }
+
+        .priority-badge.medium {
+            background: var(--color-info-bg);
+            color: var(--color-info);
+        }
+
+        /* Keyboard Table */
+        .keyboard-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 15px;
+        }
+
+        .keyboard-table th {
+            text-align: left;
+            padding: 18px 24px;
+            background: var(--color-accent);
+            color: white;
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .keyboard-table td {
+            padding: 18px 24px;
+            border-bottom: 1px solid var(--color-border-subtle);
+            vertical-align: top;
+        }
+
+        .key-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 36px;
+            height: 32px;
+            padding: 0 12px;
+            background: var(--color-bg);
+            border: 1px solid var(--color-border);
+            border-radius: 6px;
+            font-family: var(--font-mono);
+            font-size: 14px;
+            font-weight: 500;
+            box-shadow: 0 2px 0 var(--color-border);
+        }
+
+        /* Checklist */
+        .checklist {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+        }
+
+        .checklist-header {
+            padding: 20px 24px;
+            background: var(--color-bg);
+            border-bottom: 1px solid var(--color-border);
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 18px 24px;
+            border-bottom: 1px solid var(--color-border-subtle);
+        }
+
+        .checklist-item:last-child {
+            border-bottom: none;
+        }
+
+        .checklist-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .checklist-icon.pass {
+            background: var(--color-success-bg);
+            color: var(--color-success);
+        }
+
+        .checklist-icon.fail {
+            background: var(--color-error-bg);
+            color: var(--color-error);
+        }
+
+        .checklist-icon.warn {
+            background: var(--color-warning-bg);
+            color: var(--color-warning);
+        }
+
+        .checklist-content h4 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .checklist-content p {
+            font-size: 15px;
+            color: var(--color-text-secondary);
+            line-height: 1.6;
+        }
+
+        .checklist-wcag {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            background: var(--color-bg);
+            padding: 3px 8px;
+            border-radius: 4px;
+            color: var(--color-text-secondary);
+            margin-left: 8px;
+        }
+
+        /* Issue Callout */
+        .issue-callout {
+            background: var(--color-error-bg);
+            border: 1px solid #FFCDD2;
+            border-radius: var(--radius-md);
+            padding: 24px;
+            margin-top: 24px;
+        }
+
+        .issue-callout-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .issue-callout-header svg {
+            color: var(--color-error);
+            width: 20px;
+            height: 20px;
+        }
+
+        .issue-callout-header h4 {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--color-error);
+        }
+
+        .issue-callout p {
+            font-size: 15px;
+            color: #B71C1C;
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--color-surface);
+            border-top: 1px solid var(--color-border);
+            padding: 32px 0;
+            margin-top: 64px;
+        }
+
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-text {
+            font-size: 15px;
+            color: var(--color-text-secondary);
+        }
+
+        /* Question Callout */
+        .question-callout {
+            background: var(--color-info-bg);
+            border: 1px solid #B3D4FF;
+            border-radius: var(--radius-md);
+            padding: 24px;
+            margin-top: 24px;
+        }
+
+        .question-callout-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .question-callout-header svg {
+            color: var(--color-info);
+            width: 20px;
+            height: 20px;
+        }
+
+        .question-callout-header h4 {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--color-info);
+        }
+
+        .question-callout p {
+            font-size: 15px;
+            color: #0747A6;
+            line-height: 1.6;
+        }
+
+        /* Success Callout */
+        .success-callout {
+            background: var(--color-success-bg);
+            border: 1px solid #A7F3D0;
+            border-radius: var(--radius-md);
+            padding: 24px;
+            margin-top: 24px;
+        }
+
+        .success-callout-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .success-callout-header svg {
+            color: var(--color-success);
+            width: 20px;
+            height: 20px;
+        }
+
+        .success-callout-header h4 {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--color-success);
+        }
+
+        .success-callout p {
+            font-size: 15px;
+            color: #065F46;
+            line-height: 1.6;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .score-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .component-info {
+                grid-template-columns: 1fr;
+            }
+            .states-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .wcag-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+            .score-grid,
+            .states-grid,
+            .wcag-grid {
+                grid-template-columns: 1fr;
+            }
+            .header-meta {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-inner">
+            <div class="logo">
+                <div class="logo-icon">AJ</div>
+                <span class="logo-text">Design System Audit</span>
+            </div>
+            <div class="header-meta">
+                <span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                    14 December 2024
+                </span>
+                <span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    Web + Mobile Native
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-inner">
+            <div class="component-meta">
+                <span class="badge">Design Audit</span>
+                <span class="badge molecule">Molecule</span>
+            </div>
+            <h1>Performance Card</h1>
+            <p class="hero-subtitle">
+                Investment portfolio performance card displaying total value, performance graph, available funds, and action CTAs. Includes Default, Empty, and Loading state variants for comprehensive UX coverage.
+            </p>
+
+            <!-- Score Cards -->
+            <div class="score-grid">
+                <div class="score-card primary">
+                    <div class="score-label">Design Readiness</div>
+                    <div class="score-value">62<span class="score-suffix">/100</span></div>
+                    <div class="score-status">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="8" x2="12" y2="12"></line>
+                            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                        </svg>
+                        Needs Work
+                    </div>
+                </div>
+                <div class="score-card">
+                    <div class="score-label">States Designed</div>
+                    <div class="score-value">4<span class="score-suffix">/6</span></div>
+                    <div class="score-status warning">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                            <circle cx="12" cy="12" r="10"></circle>
+                        </svg>
+                        2 states missing
+                    </div>
+                </div>
+                <div class="score-card">
+                    <div class="score-label">Colour Contrast</div>
+                    <div class="score-value">75<span class="score-suffix">%</span></div>
+                    <div class="score-status warning">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                            <circle cx="12" cy="12" r="10"></circle>
+                        </svg>
+                        Verify graph text
+                    </div>
+                </div>
+                <div class="score-card">
+                    <div class="score-label">Token Usage</div>
+                    <div class="score-value">0<span class="score-suffix">%</span></div>
+                    <div class="score-status error">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                            <circle cx="12" cy="12" r="10"></circle>
+                        </svg>
+                        Not tokenised
+                    </div>
+                </div>
+            </div>
+
+            <!-- Score Breakdown -->
+            <div class="score-breakdown">
+                <h4>Score Breakdown</h4>
+                <div class="score-row">
+                    <span class="score-row-label">Default state designed</span>
+                    <span class="score-row-value good">+20 pts</span>
+                </div>
+                <div class="score-row">
+                    <span class="score-row-label">Empty state designed</span>
+                    <span class="score-row-value good">+10 pts</span>
+                </div>
+                <div class="score-row">
+                    <span class="score-row-label">Loading states designed</span>
+                    <span class="score-row-value good">+10 pts</span>
+                </div>
+                <div class="score-row">
+                    <span class="score-row-label">Hover state designed</span>
+                    <span class="score-row-value bad">0 pts (missing)</span>
+                </div>
+                <div class="score-row">
+                    <span class="score-row-label">Focus state designed</span>
+                    <span class="score-row-value bad">0 pts (missing)</span>
+                </div>
+                <div class="score-row">
+                    <span class="score-row-label">Component properties defined</span>
+                    <span class="score-row-value good">+12 pts (11 props)</span>
+                </div>
+                <div class="score-row">
+                    <span class="score-row-label">Uses design tokens correctly</span>
+                    <span class="score-row-value bad">0 pts (not bound)</span>
+                </div>
+                <div class="score-row">
+                    <span class="score-row-label">Colour contrast passes WCAG AA</span>
+                    <span class="score-row-value warn">+5 pts (partial)</span>
+                </div>
+                <div class="score-row">
+                    <span class="score-row-label">Touch targets adequate</span>
+                    <span class="score-row-value warn">+5 pts (verify CTAs)</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main">
+
+        <!-- Section 1: Component Data -->
+        <section class="section">
+            <div class="section-header">
+                <div class="section-number">1</div>
+                <h2 class="section-title">Component Data from Figma</h2>
+            </div>
+
+            <div class="component-info">
+                <div class="info-card">
+                    <div class="info-card-title">Component Metadata</div>
+                    <div class="info-row">
+                        <span class="info-label">Name</span>
+                        <span class="info-value">Performance Card</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Atomic Level</span>
+                        <span class="info-value">Molecule</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Node ID</span>
+                        <span class="info-value">9:400</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Dimensions</span>
+                        <span class="info-value">361 x 590px</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Padding</span>
+                        <span class="info-value">16px (all sides)</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Border Radius</span>
+                        <span class="info-value">8px</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Layout</span>
+                        <span class="info-value">Flex Column</span>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-card-title">Typography</div>
+                    <div class="info-row">
+                        <span class="info-label">Font Family</span>
+                        <span class="info-value">Open Sans</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Body Size</span>
+                        <span class="info-value">16px</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Body Weight</span>
+                        <span class="info-value">400 (Regular)</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Line Height</span>
+                        <span class="info-value">24px (150%)</span>
+                    </div>
+
+                    <div class="info-card-title" style="margin-top: 24px;">Colours Used (Hardcoded)</div>
+                    <div class="info-row">
+                        <span class="info-label">Background</span>
+                        <span class="info-value">#FEFEFE</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Text Primary</span>
+                        <span class="info-value">#1A1A1A</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Brand/CTA</span>
+                        <span class="info-value">#C41230 (est.)</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="property-success" style="margin-top: 24px;">
+                <h4>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                        <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                    </svg>
+                    11 Component Properties Defined
+                </h4>
+                <p>This component has well-structured properties for developer handoff.</p>
+                <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px;">
+                    <span class="property-tag boolean">Available to Invest (Top)</span>
+                    <span class="property-tag boolean">Graph</span>
+                    <span class="property-tag boolean">Available to invest (CTA)</span>
+                    <span class="property-tag boolean">CTA</span>
+                    <span class="property-tag text">Card Title</span>
+                    <span class="property-tag text">Empty State Title</span>
+                    <span class="property-tag text">Empty State Description</span>
+                    <span class="property-tag text">Decimal Value</span>
+                    <span class="property-tag text">Whole Value</span>
+                    <span class="property-tag text">To Invest Value</span>
+                    <span class="property-tag variant">State</span>
+                </div>
+            </div>
+
+            <div class="question-callout">
+                <div class="question-callout-header">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                        <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                    </svg>
+                    <h4>Consider: Separate Value Properties</h4>
+                </div>
+                <p>The "Whole Value" and "Decimal Value" are separate properties. Consider if a single "Total Value" property would be more practical for developers, with formatting handled in code. Also consider adding a "Performance Change" property for the "+7.45%" badge.</p>
+            </div>
+        </section>
+
+        <!-- Section 2: State Variants -->
+        <section class="section">
+            <div class="section-header">
+                <div class="section-number">2</div>
+                <h2 class="section-title">State Variants Analysis</h2>
+            </div>
+
+            <div class="states-grid">
+                <div class="state-card">
+                    <div class="state-card-header">
+                        <span class="state-name">Default</span>
+                        <span class="state-status exists">Designed</span>
+                    </div>
+                    <div class="state-card-body">
+                        <div class="state-preview">
+                            <svg class="state-preview-icon" width="48" height="32" viewBox="0 0 48 32">
+                                <polyline fill="none" stroke="#C41230" stroke-width="2" points="2,28 12,20 22,24 32,12 46,4"/>
+                                <circle cx="46" cy="4" r="3" fill="#C41230"/>
+                            </svg>
+                            <span class="state-preview-text">£1,304.10</span>
+                        </div>
+                        <div class="state-specs">
+                            <strong>bg:</strong> #FEFEFE<br>
+                            <strong>shadow:</strong> 0 4px 8px rgba(0,0,0,0.1)<br>
+                            <strong>size:</strong> 361 x 590px
+                        </div>
+                    </div>
+                </div>
+
+                <div class="state-card">
+                    <div class="state-card-header">
+                        <span class="state-name">Empty State</span>
+                        <span class="state-status exists">Designed</span>
+                    </div>
+                    <div class="state-card-body">
+                        <div class="state-preview">
+                            <svg class="state-preview-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="12" y1="8" x2="12" y2="16"></line>
+                                <line x1="8" y1="12" x2="16" y2="12"></line>
+                            </svg>
+                            <span class="state-preview-text">Add Cash</span>
+                        </div>
+                        <div class="state-specs">
+                            <strong>bg:</strong> #FEFEFE<br>
+                            <strong>size:</strong> 361 x 252px<br>
+                            <strong>Compact height</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="state-card">
+                    <div class="state-card-header">
+                        <span class="state-name">Loading (Default)</span>
+                        <span class="state-status exists">Designed</span>
+                    </div>
+                    <div class="state-card-body">
+                        <div class="state-preview">
+                            <div style="width: 80%; height: 20px; background: linear-gradient(90deg, #E5E5E5 25%, #F0F0F0 50%, #E5E5E5 75%); border-radius: 4px; animation: shimmer 1.5s infinite;"></div>
+                            <div style="width: 60%; height: 14px; background: linear-gradient(90deg, #E5E5E5 25%, #F0F0F0 50%, #E5E5E5 75%); border-radius: 4px;"></div>
+                        </div>
+                        <div class="state-specs">
+                            <strong>size:</strong> 365 x 572px<br>
+                            <strong>Skeleton placeholders</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="state-card">
+                    <div class="state-card-header">
+                        <span class="state-name">Loading (Empty)</span>
+                        <span class="state-status exists">Designed</span>
+                    </div>
+                    <div class="state-card-body">
+                        <div class="state-preview">
+                            <div style="width: 70%; height: 16px; background: linear-gradient(90deg, #E5E5E5 25%, #F0F0F0 50%, #E5E5E5 75%); border-radius: 4px;"></div>
+                            <div style="width: 50%; height: 12px; background: linear-gradient(90deg, #E5E5E5 25%, #F0F0F0 50%, #E5E5E5 75%); border-radius: 4px;"></div>
+                        </div>
+                        <div class="state-specs">
+                            <strong>size:</strong> 365 x 252px<br>
+                            <strong>Compact skeleton</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="states-grid" style="margin-top: 20px;">
+                <div class="state-card missing">
+                    <div class="state-card-header">
+                        <span class="state-name">Hover</span>
+                        <span class="state-status missing">Missing</span>
+                    </div>
+                    <div class="state-card-body">
+                        <div class="state-preview hover">
+                            <svg class="state-preview-icon" width="48" height="32" viewBox="0 0 48 32">
+                                <polyline fill="none" stroke="#C41230" stroke-width="2" points="2,28 12,20 22,24 32,12 46,4"/>
+                            </svg>
+                            <span class="state-preview-text">£1,304.10</span>
+                        </div>
+                        <div class="state-specs">
+                            <strong>Recommended:</strong><br>
+                            Subtle shadow elevation<br>
+                            transform: translateY(-2px)<br>
+                            cursor: pointer (if clickable)
+                        </div>
+                    </div>
+                </div>
+
+                <div class="state-card missing">
+                    <div class="state-card-header">
+                        <span class="state-name">Focus</span>
+                        <span class="state-status missing">Missing</span>
+                    </div>
+                    <div class="state-card-body">
+                        <div class="state-preview focus">
+                            <svg class="state-preview-icon" width="48" height="32" viewBox="0 0 48 32">
+                                <polyline fill="none" stroke="#C41230" stroke-width="2" points="2,28 12,20 22,24 32,12 46,4"/>
+                            </svg>
+                            <span class="state-preview-text">£1,304.10</span>
+                        </div>
+                        <div class="state-specs">
+                            <strong>Recommended:</strong><br>
+                            outline: 2px solid #C41230<br>
+                            offset: 2px<br>
+                            Required for WCAG 2.4.7
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="success-callout">
+                <div class="success-callout-header">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                        <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                    </svg>
+                    <h4>Good: Loading & Empty States Included</h4>
+                </div>
+                <p>This component includes both loading skeleton states and empty state variants - essential for a complete user experience. Many components miss these critical states.</p>
+            </div>
+
+            <div class="issue-callout">
+                <div class="issue-callout-header">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="15" y1="9" x2="9" y2="15"></line>
+                        <line x1="9" y1="9" x2="15" y2="15"></line>
+                    </svg>
+                    <h4>Missing: Interactive States for CTAs</h4>
+                </div>
+                <p>The "Invest" button and "Top Up" CTA need Hover, Focus, and Pressed states designed. These are interactive elements that require visual feedback for usability and accessibility compliance.</p>
+            </div>
+        </section>
+
+        <!-- Section 3: Web vs Mobile Native -->
+        <section class="section">
+            <div class="section-header">
+                <div class="section-number">3</div>
+                <h2 class="section-title">Platform Requirements — Web vs Mobile Native</h2>
+            </div>
+
+            <div class="platform-table-wrapper">
+                <table class="platform-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 200px;">Requirement</th>
+                            <th>Web</th>
+                            <th>iOS Native</th>
+                            <th>Android Native</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="platform-label">Touch Target (CTAs)</span></td>
+                            <td>
+                                <span class="platform-value">44 x 44px minimum</span>
+                                <p class="platform-note">"Invest" & "Top Up" buttons</p>
+                            </td>
+                            <td>
+                                <span class="platform-value">44 x 44pt minimum</span>
+                                <p class="platform-note">Apple HIG requirement</p>
+                            </td>
+                            <td>
+                                <span class="platform-value">48 x 48dp minimum</span>
+                                <p class="platform-note">Material Design guideline</p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="platform-label">Info Icon (i)</span></td>
+                            <td>
+                                <span class="platform-value">24 x 24px visible, 44px tap</span>
+                                <p class="platform-note">Expand tap area with padding</p>
+                            </td>
+                            <td>
+                                <span class="platform-value">44 x 44pt tap area</span>
+                                <p class="platform-note">Use contentInset or padding</p>
+                            </td>
+                            <td>
+                                <span class="platform-value">48 x 48dp tap area</span>
+                                <p class="platform-note">Use touchDelegate</p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="platform-label">Time Period Tabs</span></td>
+                            <td>
+                                <span class="platform-value">role="tablist"</span>
+                                <p class="platform-note">1D, 1W, 1M, 3M, 1Y, Max</p>
+                            </td>
+                            <td>
+                                <span class="platform-value">UISegmentedControl</span>
+                                <p class="platform-note">Native picker behaviour</p>
+                            </td>
+                            <td>
+                                <span class="platform-value">TabLayout / Chip Group</span>
+                                <p class="platform-note">Material Chips for selection</p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="platform-label">Graph Accessibility</span></td>
+                            <td>
+                                <span class="platform-value">SVG with role="img"</span>
+                                <p class="platform-note">aria-label with trend summary</p>
+                            </td>
+                            <td>
+                                <span class="platform-value">accessibilityLabel</span>
+                                <p class="platform-note">"Portfolio up 7.45% this week"</p>
+                            </td>
+                            <td>
+                                <span class="platform-value">contentDescription</span>
+                                <p class="platform-note">"Portfolio increased 7.45%"</p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="platform-label">Currency Format</span></td>
+                            <td>
+                                <span class="platform-value">Intl.NumberFormat</span>
+                                <p class="platform-note">Locale-aware formatting</p>
+                            </td>
+                            <td>
+                                <span class="platform-value">NumberFormatter</span>
+                                <p class="platform-note">Use .currency style</p>
+                            </td>
+                            <td>
+                                <span class="platform-value">NumberFormat.getCurrencyInstance()</span>
+                                <p class="platform-note">Locale-based currency</p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="platform-label">Card Width</span></td>
+                            <td>
+                                <span class="platform-value">361px (max-width)</span>
+                                <p class="platform-note">Consider responsive width</p>
+                            </td>
+                            <td>
+                                <span class="platform-value">Full width - 32pt margins</span>
+                                <p class="platform-note">Adapt to device width</p>
+                            </td>
+                            <td>
+                                <span class="platform-value">match_parent - 16dp margins</span>
+                                <p class="platform-note">Material card guidelines</p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="platform-label">Loading Animation</span></td>
+                            <td>
+                                <span class="platform-value">CSS shimmer animation</span>
+                                <p class="platform-note">prefers-reduced-motion</p>
+                            </td>
+                            <td>
+                                <span class="platform-value">SkeletonView / ShimmerView</span>
+                                <p class="platform-note">Respect motion settings</p>
+                            </td>
+                            <td>
+                                <span class="platform-value">Shimmer library</span>
+                                <p class="platform-note">Facebook Shimmer or custom</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Section 4: WCAG Compliance -->
+        <section class="section">
+            <div class="section-header">
+                <div class="section-number">4</div>
+                <h2 class="section-title">WCAG 2.1 AA Compliance</h2>
+            </div>
+
+            <div class="wcag-grid">
+                <div class="wcag-card">
+                    <div class="wcag-card-header">
+                        <span class="wcag-card-title">Main Value Text</span>
+                        <span class="wcag-badge pass">Pass</span>
+                    </div>
+                    <div class="wcag-card-value">15.3:1</div>
+                    <div class="wcag-card-detail">#1A1A1A on #FEFEFE</div>
+                    <div class="wcag-card-requirement"><strong>Required:</strong> ≥3:1 for large text (≥18pt)</div>
+                </div>
+
+                <div class="wcag-card">
+                    <div class="wcag-card-header">
+                        <span class="wcag-card-title">Body Text</span>
+                        <span class="wcag-badge pass">Pass</span>
+                    </div>
+                    <div class="wcag-card-value">15.3:1</div>
+                    <div class="wcag-card-detail">#1A1A1A on #FEFEFE</div>
+                    <div class="wcag-card-requirement"><strong>Required:</strong> ≥4.5:1 for normal text (16px)</div>
+                </div>
+
+                <div class="wcag-card">
+                    <div class="wcag-card-header">
+                        <span class="wcag-card-title">Performance Badge</span>
+                        <span class="wcag-badge warn">Verify</span>
+                    </div>
+                    <div class="wcag-card-value">~4.8:1</div>
+                    <div class="wcag-card-detail">Green text on light bg (est.)</div>
+                    <div class="wcag-card-requirement"><strong>Required:</strong> ≥4.5:1 — measure exact colours</div>
+                </div>
+
+                <div class="wcag-card">
+                    <div class="wcag-card-header">
+                        <span class="wcag-card-title">Graph Line</span>
+                        <span class="wcag-badge pass">Pass</span>
+                    </div>
+                    <div class="wcag-card-value">~5.2:1</div>
+                    <div class="wcag-card-detail">#C41230 on #FEFEFE (est.)</div>
+                    <div class="wcag-card-requirement"><strong>Required:</strong> ≥3:1 for graphical objects</div>
+                </div>
+
+                <div class="wcag-card">
+                    <div class="wcag-card-header">
+                        <span class="wcag-card-title">Time Period Labels</span>
+                        <span class="wcag-badge warn">Verify</span>
+                    </div>
+                    <div class="wcag-card-value">—</div>
+                    <div class="wcag-card-detail">1D, 1W, 1M labels</div>
+                    <div class="wcag-card-requirement"><strong>Required:</strong> ≥4.5:1 for text labels</div>
+                </div>
+
+                <div class="wcag-card">
+                    <div class="wcag-card-header">
+                        <span class="wcag-card-title">Focus Indicator</span>
+                        <span class="wcag-badge missing">Missing</span>
+                    </div>
+                    <div class="wcag-card-value">—</div>
+                    <div class="wcag-card-detail">No focus state in design</div>
+                    <div class="wcag-card-requirement"><strong>Required:</strong> WCAG 2.4.7 Focus Visible</div>
+                </div>
+            </div>
+
+            <div class="issue-callout">
+                <div class="issue-callout-header">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="15" y1="9" x2="9" y2="15"></line>
+                        <line x1="9" y1="9" x2="15" y2="15"></line>
+                    </svg>
+                    <h4>Critical: Graph Data Must Be Accessible</h4>
+                </div>
+                <p>The performance graph conveys critical financial information but is purely visual. Screen reader users cannot access trend data, specific values, or date ranges without programmatic alternatives. Consider adding a data table alternative or comprehensive aria-label that summarizes the trend.</p>
+            </div>
+        </section>
+
+        <!-- Section 5: Screen Reader Announcements -->
+        <section class="section">
+            <div class="section-header">
+                <div class="section-number">5</div>
+                <h2 class="section-title">Screen Reader Announcements</h2>
+            </div>
+
+            <div class="sr-table-wrapper">
+                <table class="sr-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 200px;">Element / State</th>
+                            <th>What Screen Reader Should Announce</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="element-name">Card Title</span></td>
+                            <td>
+                                <div class="sr-announcement">"Your AJ Bell Total, heading level 2"</div>
+                                <p class="sr-notes">Should be a semantic heading for document structure.</p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="element-name">Portfolio Value</span></td>
+                            <td>
+                                <div class="sr-announcement">"One thousand three hundred and four pounds and ten pence"</div>
+                                <p class="sr-notes">Currency should be announced naturally. Use aria-label="£1,304.10" or let screen reader handle formatting.</p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="element-name">Performance Badge</span></td>
+                            <td>
+                                <div class="sr-announcement">"Up by 93 pounds, 7.45 percent increase"</div>
+                                <p class="sr-notes">Announce both absolute and percentage change. The arrow icon should be decorative (aria-hidden).</p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="element-name">Info Button</span></td>
+                            <td>
+                                <div class="sr-announcement">"More information about your total, button"</div>
+                                <p class="sr-notes">Clear accessible name describing what info will be shown.</p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="element-name">Performance Graph</span></td>
+                            <td>
+                                <div class="sr-announcement">"Portfolio performance graph. Your portfolio has increased 7.45% over the past week, from £1,211 to £1,304"</div>
+                                <p class="sr-notes">Provide trend summary as aria-label. Consider offering data table as alternative view.</p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="element-name">Time Period Tabs</span></td>
+                            <td>
+                                <div class="sr-announcement">"Time period, tab list. 1 week, selected. 1 of 6"</div>
+                                <p class="sr-notes">Use role="tablist" with role="tab" children. Announce selected state.</p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="element-name">Available to Invest</span></td>
+                            <td>
+                                <div class="sr-announcement">"Available to invest: 150 pounds"</div>
+                                <p class="sr-notes">Label and value should be associated programmatically.</p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="element-name">Invest Button</span></td>
+                            <td>
+                                <div class="sr-announcement">"Invest, button"</div>
+                                <p class="sr-notes">Clear action label. Plus icon is decorative.</p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="element-name">Top Up Button</span></td>
+                            <td>
+                                <div class="sr-announcement">"Top up your account, button"</div>
+                                <p class="sr-notes">Primary CTA should have clear, specific label.</p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="element-name">Loading State</span></td>
+                            <td>
+                                <div class="sr-announcement">"Loading portfolio data, please wait"</div>
+                                <p class="sr-notes">Use aria-live="polite" and aria-busy="true" on container during load.</p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="element-name">Empty State</span></td>
+                            <td>
+                                <div class="sr-announcement">"Add Cash. Securely transfer money into your account to start investing."</div>
+                                <p class="sr-notes">Title should be heading, description should follow naturally.</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Section 6: ARIA Attributes -->
+        <section class="section">
+            <div class="section-header">
+                <div class="section-number">6</div>
+                <h2 class="section-title">ARIA Attributes for Web</h2>
+            </div>
+
+            <div class="aria-table-wrapper">
+                <table class="aria-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 180px;">Element</th>
+                            <th style="width: 120px;">Semantic Tag</th>
+                            <th style="width: 100px;">Role</th>
+                            <th>Required Attributes</th>
+                            <th style="width: 90px;">Priority</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="element-name">Card Container</span></td>
+                            <td><span class="element-tag">&lt;article&gt;</span></td>
+                            <td>—</td>
+                            <td>
+                                <span class="aria-attr">aria-labelledby="card-title"</span>
+                                <p style="margin-top: 8px; font-size: 14px; color: var(--color-text-secondary);">Self-contained financial widget.</p>
+                            </td>
+                            <td><span class="priority-badge high">High</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="element-name">Card Title</span></td>
+                            <td><span class="element-tag">&lt;h2&gt;</span></td>
+                            <td>—</td>
+                            <td>
+                                <span class="aria-attr">id="card-title"</span>
+                                <p style="margin-top: 8px; font-size: 14px; color: var(--color-text-secondary);">Semantic heading for card identification.</p>
+                            </td>
+                            <td><span class="priority-badge high">High</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="element-name">Info Icon Button</span></td>
+                            <td><span class="element-tag">&lt;button&gt;</span></td>
+                            <td>—</td>
+                            <td>
+                                <span class="aria-attr">aria-label="More information about your total"</span>
+                                <span class="aria-attr">aria-expanded="false"</span>
+                                <p style="margin-top: 8px; font-size: 14px; color: var(--color-text-secondary);">If it opens a tooltip/popover, manage expanded state.</p>
+                            </td>
+                            <td><span class="priority-badge critical">Critical</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="element-name">Performance Graph</span></td>
+                            <td><span class="element-tag">&lt;figure&gt;</span></td>
+                            <td><span class="role-badge">img</span></td>
+                            <td>
+                                <span class="aria-attr">role="img"</span>
+                                <span class="aria-attr">aria-label="Portfolio up 7.45% this week"</span>
+                                <p style="margin-top: 8px; font-size: 14px; color: var(--color-text-secondary);">Dynamic label based on time period and performance.</p>
+                            </td>
+                            <td><span class="priority-badge critical">Critical</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="element-name">Time Period Tabs</span></td>
+                            <td><span class="element-tag">&lt;div&gt;</span></td>
+                            <td><span class="role-badge">tablist</span></td>
+                            <td>
+                                <span class="aria-attr">role="tablist"</span>
+                                <span class="aria-attr">aria-label="Select time period"</span>
+                            </td>
+                            <td><span class="priority-badge critical">Critical</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="element-name">Each Tab Option</span></td>
+                            <td><span class="element-tag">&lt;button&gt;</span></td>
+                            <td><span class="role-badge">tab</span></td>
+                            <td>
+                                <span class="aria-attr">role="tab"</span>
+                                <span class="aria-attr">aria-selected="true/false"</span>
+                                <span class="aria-attr">aria-controls="graph"</span>
+                                <p style="margin-top: 8px; font-size: 14px; color: var(--color-text-secondary);">Manage arrow key navigation between tabs.</p>
+                            </td>
+                            <td><span class="priority-badge critical">Critical</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="element-name">Invest Button</span></td>
+                            <td><span class="element-tag">&lt;button&gt;</span></td>
+                            <td>—</td>
+                            <td>
+                                <p style="font-size: 14px; color: var(--color-text-secondary);">Text content "Invest" is sufficient. Plus icon should have aria-hidden="true".</p>
+                            </td>
+                            <td><span class="priority-badge high">High</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="element-name">Top Up Button</span></td>
+                            <td><span class="element-tag">&lt;button&gt;</span></td>
+                            <td>—</td>
+                            <td>
+                                <span class="aria-attr">aria-label="Top up your account"</span>
+                                <p style="margin-top: 8px; font-size: 14px; color: var(--color-text-secondary);">Plus icon should have aria-hidden="true".</p>
+                            </td>
+                            <td><span class="priority-badge high">High</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="element-name">Loading Container</span></td>
+                            <td><span class="element-tag">&lt;div&gt;</span></td>
+                            <td>—</td>
+                            <td>
+                                <span class="aria-attr">aria-busy="true"</span>
+                                <span class="aria-attr">aria-live="polite"</span>
+                                <span class="aria-attr">aria-label="Loading portfolio data"</span>
+                            </td>
+                            <td><span class="priority-badge high">High</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Section 7: Keyboard Interaction -->
+        <section class="section">
+            <div class="section-header">
+                <div class="section-number">7</div>
+                <h2 class="section-title">Keyboard Interaction (Web)</h2>
+            </div>
+
+            <div class="aria-table-wrapper">
+                <table class="keyboard-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 150px;">Key</th>
+                            <th>Expected Behaviour</th>
+                            <th style="width: 100px;">Required</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="key-badge">Tab</span></td>
+                            <td>Move focus between interactive elements: Info button → Time period tabs (as group) → Invest button → Top Up button</td>
+                            <td><span class="priority-badge critical">Yes</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="key-badge">←</span> <span class="key-badge">→</span></td>
+                            <td>Navigate between time period tabs (1D, 1W, 1M, 3M, 1Y, Max). Arrow keys move within tablist.</td>
+                            <td><span class="priority-badge critical">Yes</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="key-badge">Enter</span></td>
+                            <td>Activate focused button (Info, Invest, Top Up) or select focused tab.</td>
+                            <td><span class="priority-badge critical">Yes</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="key-badge">Space</span></td>
+                            <td>Same as Enter for buttons. Select tab if using manual activation mode.</td>
+                            <td><span class="priority-badge critical">Yes</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="key-badge">Escape</span></td>
+                            <td>Close info tooltip/popover if open.</td>
+                            <td><span class="priority-badge high">If tooltip</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="key-badge">Home</span></td>
+                            <td>Move to first tab (1D) when focus is within tablist.</td>
+                            <td><span class="priority-badge medium">Optional</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="key-badge">End</span></td>
+                            <td>Move to last tab (Max) when focus is within tablist.</td>
+                            <td><span class="priority-badge medium">Optional</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="question-callout" style="margin-top: 24px;">
+                <div class="question-callout-header">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                        <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                    </svg>
+                    <h4>Tab Pattern Consideration</h4>
+                </div>
+                <p>The time period selector (1D, 1W, 1M, etc.) should follow the <strong>ARIA Tabs pattern</strong>: the tablist receives one tab stop, and arrow keys navigate between tabs. This reduces tab stops and improves keyboard efficiency. Consider whether tabs should auto-activate on arrow navigation or require Enter/Space to confirm selection.</p>
+            </div>
+        </section>
+
+        <!-- Section 8: Actions Before Handoff -->
+        <section class="section">
+            <div class="section-header">
+                <div class="section-number">8</div>
+                <h2 class="section-title">Actions Before Handoff</h2>
+            </div>
+
+            <div class="checklist">
+                <div class="checklist-header">🔴 Critical — Blocking Handoff</div>
+
+                <div class="checklist-item">
+                    <div class="checklist-icon fail">1</div>
+                    <div class="checklist-content">
+                        <h4>Add Focus States for All Interactive Elements<span class="checklist-wcag">2.4.7</span></h4>
+                        <p>Design visible focus indicators for: Info button, each time period tab, Invest button, and Top Up button. Use 2px outline in brand colour (#C41230) with 2px offset. This is mandatory for WCAG 2.4.7.</p>
+                    </div>
+                </div>
+
+                <div class="checklist-item">
+                    <div class="checklist-icon fail">2</div>
+                    <div class="checklist-content">
+                        <h4>Document Graph Accessibility<span class="checklist-wcag">1.1.1</span></h4>
+                        <p>Specify how performance data is exposed to screen readers. Provide aria-label template: "Portfolio [up/down] [X]% over [time period], from [start value] to [end value]". Consider data table alternative for detailed view.</p>
+                    </div>
+                </div>
+
+                <div class="checklist-item">
+                    <div class="checklist-icon fail">3</div>
+                    <div class="checklist-content">
+                        <h4>Bind Design Tokens</h4>
+                        <p>All colours, spacing, and typography values are hardcoded. Connect to semantic tokens: background → surface/card, text → text/primary, brand → brand/primary. This ensures consistency and enables theming.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="checklist" style="margin-top: 20px;">
+                <div class="checklist-header">🟠 High Priority — Should Complete</div>
+
+                <div class="checklist-item">
+                    <div class="checklist-icon warn">4</div>
+                    <div class="checklist-content">
+                        <h4>Design Button States (Hover, Pressed)</h4>
+                        <p>Add hover and pressed states for "Invest" and "Top Up" buttons. Hover: subtle background darkening. Pressed: scale(0.98) or darker background. Essential for user feedback.</p>
+                    </div>
+                </div>
+
+                <div class="checklist-item">
+                    <div class="checklist-icon warn">5</div>
+                    <div class="checklist-content">
+                        <h4>Verify Touch Target Sizes<span class="checklist-wcag">2.5.5</span></h4>
+                        <p>Confirm Info icon, time period tabs, and Invest button all meet 44x44px minimum touch target. The visible icon can be smaller, but tappable area must be adequate.</p>
+                    </div>
+                </div>
+
+                <div class="checklist-item">
+                    <div class="checklist-icon warn">6</div>
+                    <div class="checklist-content">
+                        <h4>Verify Performance Badge Contrast</h4>
+                        <p>Export exact hex values for the green "Up by £93 (+7.45%)" text and its background. Confirm ≥4.5:1 contrast ratio for WCAG AA compliance.</p>
+                    </div>
+                </div>
+
+                <div class="checklist-item">
+                    <div class="checklist-icon warn">7</div>
+                    <div class="checklist-content">
+                        <h4>Add Error State</h4>
+                        <p>Design an error state for when portfolio data fails to load. Should include error message and retry action. Consider: "Unable to load portfolio. Tap to retry."</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="checklist" style="margin-top: 20px;">
+                <div class="checklist-header">🟢 Completed / Good</div>
+
+                <div class="checklist-item">
+                    <div class="checklist-icon pass">✓</div>
+                    <div class="checklist-content">
+                        <h4>Component Properties Well-Defined</h4>
+                        <p>11 properties defined including boolean toggles, text content, and state variant. Developers can configure all dynamic content.</p>
+                    </div>
+                </div>
+
+                <div class="checklist-item">
+                    <div class="checklist-icon pass">✓</div>
+                    <div class="checklist-content">
+                        <h4>Loading States Included</h4>
+                        <p>Both "Default (Loading)" and "Empty state (Loading)" variants are designed with skeleton placeholders.</p>
+                    </div>
+                </div>
+
+                <div class="checklist-item">
+                    <div class="checklist-icon pass">✓</div>
+                    <div class="checklist-content">
+                        <h4>Empty State Included</h4>
+                        <p>Empty state with clear CTA ("Add Cash") guides new users. Includes descriptive text explaining the action.</p>
+                    </div>
+                </div>
+
+                <div class="checklist-item">
+                    <div class="checklist-icon pass">✓</div>
+                    <div class="checklist-content">
+                        <h4>Primary Text Contrast Passes</h4>
+                        <p>#1A1A1A on #FEFEFE achieves 15.3:1 ratio, well exceeding WCAG AA requirements.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <span class="footer-text">Performance Card — Design Audit Report v1.0</span>
+            <span class="footer-text">WCAG 2.1 AA • Web + Mobile Native • 14 December 2024</span>
+        </div>
+    </footer>
+
+    <style>
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+    </style>
+</body>
+</html>

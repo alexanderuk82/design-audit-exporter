@@ -1,0 +1,22 @@
+{
+  "name": "Design Audit Exporter",
+  "id": "0000000000000000000",
+  "api": "1.0.0",
+  "main": "code.js",
+  "ui": "ui.html",
+  "editorType": ["figma"],
+  "documentAccess": "dynamic-page",
+  "networkAccess": {
+    "allowedDomains": ["none"]
+  },
+  "menu": [
+    {
+      "name": "Export Component for Audit",
+      "command": "export-component"
+    },
+    {
+      "name": "Export with Screenshot",
+      "command": "export-with-screenshot"
+    }
+  ]
+}

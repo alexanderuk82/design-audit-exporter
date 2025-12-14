@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 13px;
+      color: var(--figma-color-text);
+      background: var(--figma-color-bg);
+      padding: 16px;
+      min-height: 100vh;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--figma-color-border);
+    }
+
+    .header-icon {
+      width: 32px;
+      height: 32px;
+      background: #0B2130;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      font-size: 12px;
+    }
+
+    .header-text h1 {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .header-text p {
+      font-size: 12px;
+      color: var(--figma-color-text-secondary);
+    }
+
+    .section {
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--figma-color-text-secondary);
+      margin-bottom: 10px;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary {
+      background: #0B2130;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #1a3a4f;
+    }
+
+    .btn-secondary {
+      background: var(--figma-color-bg-secondary);
+      color: var(--figma-color-text);
+      border: 1px solid var(--figma-color-border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--figma-color-bg-hover);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .output-area {
+      background: var(--figma-color-bg-secondary);
+      border: 1px solid var(--figma-color-border);
+      border-radius: 8px;
+      padding: 12px;
+      margin-top: 16px;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+
+    .output-area pre {
+      font-family: 'JetBrains Mono', 'SF Mono', Monaco, monospace;
+      font-size: 11px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-all;
+      user-select: all;
+      cursor: text;
+    }
+
+    .status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px;
+      border-radius: 8px;
+      margin-top: 16px;
+      font-size: 13px;
+    }
+
+    .status.success {
+      background: #E3FCEF;
+      color: #00875A;
+    }
+
+    .status.error {
+      background: #FFEBE6;
+      color: #DE350B;
+    }
+
+    .status.info {
+      background: #DEEBFF;
+      color: #0052CC;
+    }
+
+    .status-icon {
+      flex-shrink: 0;
+    }
+
+    .screenshot-preview {
+      margin-top: 16px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--figma-color-border);
+    }
+
+    .screenshot-preview img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .component-info {
+      background: var(--figma-color-bg-secondary);
+      border-radius: 8px;
+      padding: 12px;
+      margin-top: 16px;
+    }
+
+    .component-info-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+      border-bottom: 1px solid var(--figma-color-border);
+    }
+
+    .component-info-row:last-child {
+      border-bottom: none;
+    }
+
+    .component-info-label {
+      color: var(--figma-color-text-secondary);
+    }
+
+    .component-info-value {
+      font-weight: 500;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .badge.atom {
+      background: #DBEAFE;
+      color: #1D4ED8;
+    }
+
+    .badge.molecule {
+      background: #EDE9FE;
+      color: #7C3AED;
+    }
+
+    .badge.organism {
+      background: #FEF3C7;
+      color: #B45309;
+    }
+
+    .copy-hint {
+      font-size: 11px;
+      color: var(--figma-color-text-secondary);
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    .btn-copy-wrapper {
+      position: relative;
+      display: block;
+      width: 100%;
+      margin-top: 12px;
+    }
+
+    .copy-tooltip {
+      position: absolute;
+      top: -36px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1E1E1E;
+      color: #4ADE80;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      z-index: 100;
+    }
+
+    .copy-tooltip::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-left: 6px solid transparent;
+      border-right: 6px solid transparent;
+      border-top: 6px solid #1E1E1E;
+    }
+
+    .copy-tooltip.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="header-icon">DA</div>
+    <div class="header-text">
+      <h1>Design Audit Exporter</h1>
+      <p>Export component data for accessibility audits</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Export Options</div>
+    <div class="btn-group">
+      <button class="btn btn-primary" id="exportBtn" onclick="exportComponent(false)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+          <polyline points="14 2 14 8 20 8"></polyline>
+          <line x1="16" y1="13" x2="8" y2="13"></line>
+          <line x1="16" y1="17" x2="8" y2="17"></line>
+        </svg>
+        Export Component JSON
+      </button>
+      <button class="btn btn-secondary" id="exportScreenshotBtn" onclick="exportComponent(true)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+          <circle cx="8.5" cy="8.5" r="1.5"></circle>
+          <polyline points="21 15 16 10 5 21"></polyline>
+        </svg>
+        Export with Screenshot
+      </button>
+    </div>
+  </div>
+
+  <div id="statusArea" class="hidden"></div>
+  
+  <div id="componentInfo" class="component-info hidden"></div>
+
+  <div id="outputSection" class="section hidden">
+    <div class="section-title">Exported JSON</div>
+    <div class="output-area">
+      <pre id="outputJson"></pre>
+    </div>
+    <div class="btn-copy-wrapper">
+      <div id="copyTooltip" class="copy-tooltip">✓ Copied!</div>
+      <button class="btn btn-secondary" onclick="copyToClipboard()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+        </svg>
+        <span id="copyBtnText">Copy JSON to Clipboard</span>
+      </button>
+    </div>
+    <p class="copy-hint">Paste this JSON when requesting a design audit</p>
+  </div>
+
+  <div id="screenshotSection" class="hidden">
+    <div class="section-title">Screenshot Preview</div>
+    <div class="screenshot-preview">
+      <img id="screenshotImg" src="" alt="Component screenshot">
+    </div>
+    <button class="btn btn-secondary" style="margin-top: 12px;" onclick="downloadScreenshot()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+        <polyline points="7 10 12 15 17 10"></polyline>
+        <line x1="12" y1="15" x2="12" y2="3"></line>
+      </svg>
+      Download Screenshot
+    </button>
+  </div>
+
+  <script>
+    let currentData = null;
+    let currentScreenshot = null;
+
+    function exportComponent(includeScreenshot) {
+      document.getElementById('exportBtn').disabled = true;
+      document.getElementById('exportScreenshotBtn').disabled = true;
+      showStatus('info', 'Exporting component data...');
+      
+      parent.postMessage({ 
+        pluginMessage: { 
+          type: 'export',
+          includeScreenshot: includeScreenshot
+        } 
+      }, '*');
+    }
+
+    function showStatus(type, message) {
+      const statusArea = document.getElementById('statusArea');
+      statusArea.className = `status ${type}`;
+      
+      let icon = '';
+      if (type === 'success') {
+        icon = '<svg class="status-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>';
+      } else if (type === 'error') {
+        icon = '<svg class="status-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>';
+      } else {
+        icon = '<svg class="status-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>';
+      }
+      
+      statusArea.innerHTML = icon + '<span>' + message + '</span>';
+      statusArea.classList.remove('hidden');
+    }
+
+    function showComponentInfo(data) {
+      const infoArea = document.getElementById('componentInfo');
+      const variantCount = data.variants ? data.variants.length : 0;
+      const propCount = data.propertyDefinitions ? data.propertyDefinitions.length : 0;
+      
+      const badgeClass = data.atomicLevel || 'molecule';
+      
+      infoArea.innerHTML = `
+        <div class="component-info-row">
+          <span class="component-info-label">Name</span>
+          <span class="component-info-value">${data.name}</span>
+        </div>
+        <div class="component-info-row">
+          <span class="component-info-label">Atomic Level</span>
+          <span class="badge ${badgeClass}">${data.atomicLevel}</span>
+        </div>
+        <div class="component-info-row">
+          <span class="component-info-label">Variants</span>
+          <span class="component-info-value">${variantCount}</span>
+        </div>
+        <div class="component-info-row">
+          <span class="component-info-label">Properties</span>
+          <span class="component-info-value">${propCount}</span>
+        </div>
+      `;
+      infoArea.classList.remove('hidden');
+    }
+
+    function copyToClipboard() {
+      if (!currentData) return;
+      
+      const jsonString = JSON.stringify(currentData, null, 2);
+      
+      // Create a textarea, select and copy (works in Figma iframe)
+      const textarea = document.createElement('textarea');
+      textarea.value = jsonString;
+      textarea.style.position = 'fixed';
+      textarea.style.left = '-9999px';
+      textarea.style.top = '0';
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+      
+      try {
+        const successful = document.execCommand('copy');
+        if (successful) {
+          showCopyTooltip();
+        } else {
+          showStatus('error', 'Copy failed. Please select and copy manually from the JSON box above.');
+        }
+      } catch (err) {
+        showStatus('error', 'Copy failed. Please select and copy manually from the JSON box above.');
+      }
+      
+      document.body.removeChild(textarea);
+    }
+
+    function showCopyTooltip() {
+      const tooltip = document.getElementById('copyTooltip');
+      const btnText = document.getElementById('copyBtnText');
+      
+      // Show tooltip
+      tooltip.classList.add('show');
+      
+      // Change button text temporarily
+      btnText.textContent = 'Copied!';
+      
+      // Hide after 2 seconds
+      setTimeout(() => {
+        tooltip.classList.remove('show');
+        btnText.textContent = 'Copy JSON to Clipboard';
+      }, 2000);
+    }
+
+    function downloadScreenshot() {
+      if (!currentScreenshot) return;
+      
+      const link = document.createElement('a');
+      link.download = `${currentData.name.replace(/\s+/g, '-').toLowerCase()}-screenshot.png`;
+      link.href = currentScreenshot;
+      link.click();
+    }
+
+    // Listen for messages from plugin
+    window.onmessage = (event) => {
+      const msg = event.data.pluginMessage;
+      
+      document.getElementById('exportBtn').disabled = false;
+      document.getElementById('exportScreenshotBtn').disabled = false;
+
+      if (msg.type === 'success') {
+        currentData = msg.data;
+        currentScreenshot = msg.screenshot;
+
+        showStatus('success', 'Component exported successfully!');
+        showComponentInfo(msg.data);
+
+        // Show JSON output
+        const outputSection = document.getElementById('outputSection');
+        const outputJson = document.getElementById('outputJson');
+        outputJson.textContent = JSON.stringify(msg.data, null, 2);
+        outputSection.classList.remove('hidden');
+
+        // Show screenshot if available
+        const screenshotSection = document.getElementById('screenshotSection');
+        if (msg.screenshot) {
+          document.getElementById('screenshotImg').src = msg.screenshot;
+          screenshotSection.classList.remove('hidden');
+        } else {
+          screenshotSection.classList.add('hidden');
+        }
+
+      } else if (msg.type === 'error') {
+        showStatus('error', msg.message);
+        document.getElementById('outputSection').classList.add('hidden');
+        document.getElementById('screenshotSection').classList.add('hidden');
+        document.getElementById('componentInfo').classList.add('hidden');
+      }
+    };
+  </script>
+</body>
+</html>
